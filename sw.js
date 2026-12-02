@@ -1,6 +1,6 @@
 // Service worker simples: permite instalar o site como app no celular.
 // Sempre busca a versão mais nova na internet; sem internet, mostra a última página salva.
-var CACHE = "lele-v1";
+var CACHE = "lele-v2";
 
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
