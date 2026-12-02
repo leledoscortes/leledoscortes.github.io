@@ -125,11 +125,28 @@
   .team{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
   .barber{width:300px;background:var(--block);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:center;transition:border-color .25s}
   .barber:hover{border-color:rgba(212,175,55,.5)}
-  .avatar{aspect-ratio:1/1;position:relative;overflow:hidden;background:#0F0F11;border-bottom:2px solid var(--gold)}
-  .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .6s ease}
-  .avatar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,11,13,.55));pointer-events:none}
-  .barber:hover .avatar img{transform:scale(1.04)}
-  .barber{width:340px}
+  .avatar{height:250px;display:grid;place-items:center;align-content:center;gap:12px;position:relative;
+    background:radial-gradient(circle at 50% 35%,#24242A,#0F0F11 75%);border-bottom:1px solid var(--line)}
+  .av-btn{position:relative;width:156px;height:156px;border-radius:50%;padding:4px;border:0;cursor:zoom-in;
+    background:linear-gradient(180deg,var(--gold-l),var(--gold) 50%,var(--gold-d));box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 6px rgba(212,175,55,.08);transition:transform .25s,box-shadow .25s}
+  .av-btn:hover{transform:scale(1.04);box-shadow:0 14px 36px rgba(0,0,0,.6),0 0 0 8px rgba(212,175,55,.14)}
+  .av-btn img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #0F0F11}
+  .av-zoom{position:absolute;right:4px;bottom:6px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#1A1405;box-shadow:0 4px 12px rgba(0,0,0,.5);border:2px solid #0F0F11}
+  .av-zoom svg{width:18px;height:18px}
+  .av-hint{font-size:.75rem;color:var(--muted);letter-spacing:.04em}
+
+  /* foto grande */
+  .lightbox{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(5,5,7,.92);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+  .lightbox.open{opacity:1;pointer-events:auto}
+  .lightbox figure{margin:0;display:grid;gap:12px;justify-items:center;max-height:100%;transform:scale(.94);transition:transform .25s}
+  .lightbox.open figure{transform:none}
+  .lightbox img{max-width:min(92vw,560px);max-height:calc(100vh - 120px);max-height:calc(100svh - 120px);width:auto;height:auto;border-radius:16px;
+    border:2px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.7);object-fit:contain}
+  .lightbox figcaption{font-family:Cinzel,serif;color:var(--gold-l);letter-spacing:.08em}
+  .lb-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+    background:var(--block);color:var(--text);font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center}
   .barber .info{padding:24px 24px 28px}
   .barber h3{font-size:1.25rem}
   .barber .role{color:var(--gold);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin:4px 0 12px}
@@ -490,7 +507,13 @@
     <div class="team">
       <div class="barber reveal">
         <div class="avatar">
-          <img src="lele-foto.jpg" alt="Lele, barbeiro da Lele dos Cortes, fazendo um corte" width="857" height="857" loading="lazy">
+          <button type="button" class="av-btn" id="av-lele" aria-label="Ver foto do Lele maior">
+            <img src="lele-rosto.jpg" alt="Foto do Lele" width="420" height="420" loading="lazy">
+            <span class="av-zoom" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>
+            </span>
+          </button>
+          <span class="av-hint">Toque para ver a foto</span>
         </div>
         <div class="info">
           <h3>Lele</h3>
@@ -647,6 +670,15 @@
   <svg viewBox="0 0 24 24"><path id="ico-wa" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.3-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2 0 12 0 5.5 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
 </a>
 
+<!-- foto grande do barbeiro -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto do Lele" aria-hidden="true">
+  <button type="button" class="lb-close" id="lb-close" aria-label="Fechar foto">×</button>
+  <figure>
+    <img id="lb-img" alt="Lele, barbeiro da Lele dos Cortes, fazendo um corte">
+    <figcaption>Lele · Barbeiro</figcaption>
+  </figure>
+</div>
+
 <!-- barra fixa no celular -->
 <div class="mbar" id="mbar">
   <a class="btn" href="#agendar">Agendar horário</a>
@@ -683,6 +715,18 @@
     });
     menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", fechar); });
     document.addEventListener("keydown", function(e){ if (e.key === "Escape") fechar(); });
+  })();
+
+  // ===== Foto grande do barbeiro =====
+  (function(){
+    var lb = document.getElementById("lightbox"), img = document.getElementById("lb-img"), btn = document.getElementById("av-lele");
+    function abrir(){ if (!img.src) img.src = "lele-foto-grande.jpg"; lb.classList.add("open"); lb.setAttribute("aria-hidden","false"); document.body.style.overflow = "hidden"; document.getElementById("lb-close").focus(); }
+    function fechar(){ lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); document.body.style.overflow = ""; btn.focus(); }
+    btn.addEventListener("click", abrir);
+    document.getElementById("lb-close").addEventListener("click", fechar);
+    lb.addEventListener("click", function(e){ if (e.target === lb) fechar(); });
+    img.addEventListener("click", fechar);
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && lb.classList.contains("open")) fechar(); });
   })();
 
   // ===== Revelar seções ao rolar =====
