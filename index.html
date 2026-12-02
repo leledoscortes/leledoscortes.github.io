@@ -3,90 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barbearia Dom Corte</title>
-<meta name="description" content="Barbearia Dom Corte: corte, barba e cuidado masculino. Agende pelo WhatsApp.">
+<title>Barbearia Lele dos Cortes</title>
+<meta name="description" content="Barbearia Lele dos Cortes – Rua Honorato Silva, 474, Santa Maria. Das 8h às 19h. Agende pelo WhatsApp (85) 98827-4057.">
+<meta property="og:title" content="Barbearia Lele dos Cortes">
+<meta property="og:description" content="Agende seu horário e vem ficar na régua. (85) 98827-4057">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* ===== EDITE AQUI: número do WhatsApp só com dígitos (55 + DDD + número) ===== */
   :root{
-    --bg:#0f0d0b; --bg2:#17140f; --card:#1d1913; --line:#2e281f;
-    --text:#f3ede4; --muted:#b4a994; --gold:#c9a45c; --gold2:#e2c27f;
+    --bg:#0b0a09; --bg2:#141210; --card:#1a1714; --line:#2c2620;
+    --text:#f4efe8; --muted:#b0a596; --gold:#e8952f; --gold2:#f4ad52;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
-  h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.4em}
-  .eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;font-weight:600}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1}
+  h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:.35em}
+  .eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;font-weight:700}
   .lead{color:var(--muted);max-width:560px}
   section{padding:88px 0}
 
-  header{position:sticky;top:0;z-index:10;background:rgba(15,13,11,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-family:"Playfair Display",serif;font-weight:800;font-size:1.3rem}
-  .logo span{color:var(--gold)}
+  header{position:sticky;top:0;z-index:10;background:rgba(11,10,9,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Playfair Display",serif;font-weight:900;font-size:1.15rem}
+  .brand img{width:42px;height:42px}
+  .brand span{color:var(--gold)}
   .nav ul{display:flex;gap:28px;list-style:none;font-size:.92rem;color:var(--muted)}
   .nav ul a:hover{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#17120a;font-weight:600;padding:12px 22px;border-radius:999px;transition:.2s}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1006;font-weight:700;padding:12px 22px;border-radius:999px;transition:.2s}
   .btn:hover{background:var(--gold2);transform:translateY(-1px)}
-  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:600}
   .btn.ghost:hover{border-color:var(--gold)}
   .nav .btn{padding:9px 18px;font-size:.9rem}
 
-  .hero{min-height:calc(100vh - 64px);display:flex;align-items:center;
-    background:radial-gradient(ellipse at 75% 30%,rgba(201,164,92,.18),transparent 55%),
-    repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.015) 22px 44px),var(--bg)}
-  .hero h1{font-size:clamp(2.6rem,7vw,5rem);margin:16px 0 20px}
+  .hero{min-height:calc(100vh - 66px);display:flex;align-items:center;
+    background:radial-gradient(ellipse at 78% 40%,rgba(232,149,47,.18),transparent 55%),var(--bg)}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6.5vw,4.8rem);margin:14px 0 20px}
   .hero h1 em{color:var(--gold);font-style:normal}
-  .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-  .stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:56px;color:var(--muted);font-size:.9rem}
-  .stats b{display:block;font-family:"Playfair Display",serif;color:var(--text);font-size:1.8rem}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-logo{width:100%;max-width:380px;justify-self:center;filter:drop-shadow(0 20px 50px rgba(232,149,47,.25))}
+  .facts{display:flex;flex-wrap:wrap;gap:36px;margin-top:48px;color:var(--muted);font-size:.9rem}
+  .facts b{display:block;font-family:"Playfair Display",serif;color:var(--text);font-size:1.6rem}
 
-  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:40px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;transition:.2s}
-  .card:hover{border-color:var(--gold)}
-  .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
-  .card h3{font-size:1.25rem}
-  .price{color:var(--gold);font-weight:600;white-space:nowrap}
-  .card p{color:var(--muted);font-size:.93rem}
-  .dur{display:inline-block;margin-top:14px;font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .groups{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:40px}
+  .group{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .group h3{font-size:1.3rem;margin-bottom:14px;color:var(--gold)}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:0}
+  .row b{color:var(--gold2);white-space:nowrap}
 
   .alt{background:var(--bg2);border-block:1px solid var(--line)}
-  .about{display:grid;gap:48px;grid-template-columns:1fr 1fr;align-items:center}
-  .about ul{list-style:none;margin-top:24px;display:grid;gap:12px}
-  .about li::before{content:"✦";color:var(--gold);margin-right:10px}
-  .frame{aspect-ratio:4/5;border-radius:18px;border:1px solid var(--line);
-    background:linear-gradient(160deg,#2a2218,#120f0b);display:grid;place-items:center;position:relative;overflow:hidden}
-  .frame::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,164,92,.35);border-radius:12px}
-  .pole{width:46px;height:62%;border-radius:23px;border:3px solid var(--gold);
-    background:repeating-linear-gradient(45deg,#b32b2b 0 14px,#f3ede4 14px 28px,#1f3d7a 28px 42px,#f3ede4 42px 56px);
-    background-size:100% 80px;animation:spin 3s linear infinite}
-  @keyframes spin{to{background-position:0 80px}}
-  @media (prefers-reduced-motion:reduce){.pole{animation:none}}
-
   .info{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:40px}
-  .hours{width:100%;border-collapse:collapse;font-size:.95rem}
-  .hours td{padding:8px 0;border-bottom:1px solid var(--line)}
-  .hours td:last-child{text-align:right;color:var(--muted)}
-  .map{border:0;width:100%;height:100%;min-height:260px;border-radius:14px;filter:grayscale(.6) invert(.9) hue-rotate(180deg)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .card h3{margin-bottom:12px}
+  .card p{color:var(--muted)}
+  .card .big{font-size:1.4rem;color:var(--text);font-weight:700}
+  .card .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .map{border:0;width:100%;height:100%;min-height:280px;border-radius:16px}
 
   .cta{text-align:center}
   .cta .lead{margin:0 auto 28px}
+  .verse{margin-top:22px;color:var(--muted);font-style:italic}
 
   footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
-  .wa{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:20}
+  .wa{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:20}
   .wa svg{width:30px;height:30px;fill:#fff}
 
   @media (max-width:820px){
     .nav ul{display:none}
-    .about{grid-template-columns:1fr}
-    .frame{max-height:340px;aspect-ratio:auto;height:340px}
+    .brand .name{display:none}
+    .hero .wrap{grid-template-columns:1fr;gap:28px;padding-block:40px}
+    .hero-logo{max-width:220px;order:-1}
     section{padding:64px 0}
   }
 </style>
@@ -95,11 +90,10 @@
 
 <header>
   <div class="wrap nav">
-    <a href="#" class="logo">Dom <span>Corte</span></a>
+    <a href="#" class="brand"><img src="logo.png" alt=""><span class="name">Lele <span>dos Cortes</span></span></a>
     <ul>
-      <li><a href="#servicos">Serviços</a></li>
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#contato">Horários e local</a></li>
+      <li><a href="#valores">Valores</a></li>
+      <li><a href="#contato">Horário e endereço</a></li>
     </ul>
     <a class="btn js-wa" href="#">Agendar</a>
   </div>
@@ -107,103 +101,107 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Barbearia</p>
-    <h1>Estilo de <em>respeito</em>,<br>do corte à barba.</h1>
-    <p class="lead">Corte clássico ou moderno, barba na navalha e aquele atendimento que faz você querer voltar. Agende seu horário pelo WhatsApp em poucos segundos.</p>
-    <div class="actions">
-      <a class="btn js-wa" href="#">Agendar pelo WhatsApp</a>
-      <a class="btn ghost" href="#servicos">Ver serviços e preços</a>
-    </div>
-    <div class="stats">
-      <div><b>+5 anos</b>de experiência</div>
-      <div><b>4,9 ★</b>avaliação dos clientes</div>
-      <div><b>Sem fila</b>atendimento com hora marcada</div>
-    </div>
-  </div>
-</section>
-
-<section id="servicos">
-  <div class="wrap">
-    <p class="eyebrow">Serviços</p>
-    <h2>Escolha o seu</h2>
-    <p class="lead">Preços de referência. Confirme pelo WhatsApp na hora de agendar.</p>
-    <div class="grid">
-      <div class="card"><div class="top"><h3>Corte</h3><span class="price">R$ 40</span></div><p>Máquina e tesoura, com acabamento e lavagem.</p><span class="dur">40 min</span></div>
-      <div class="card"><div class="top"><h3>Barba</h3><span class="price">R$ 30</span></div><p>Toalha quente, navalha e hidratação.</p><span class="dur">30 min</span></div>
-      <div class="card"><div class="top"><h3>Corte + Barba</h3><span class="price">R$ 65</span></div><p>O combo completo para sair renovado.</p><span class="dur">1 h</span></div>
-      <div class="card"><div class="top"><h3>Degradê</h3><span class="price">R$ 45</span></div><p>Fade baixo, médio ou alto, bem marcado.</p><span class="dur">45 min</span></div>
-      <div class="card"><div class="top"><h3>Sobrancelha</h3><span class="price">R$ 15</span></div><p>Limpeza e alinhamento na navalha.</p><span class="dur">10 min</span></div>
-      <div class="card"><div class="top"><h3>Corte infantil</h3><span class="price">R$ 35</span></div><p>Até 12 anos, com paciência e capricho.</p><span class="dur">30 min</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="sobre" class="alt">
-  <div class="wrap about">
     <div>
-      <p class="eyebrow">Sobre nós</p>
-      <h2>Mais que um corte</h2>
-      <p class="lead">Na Dom Corte, cada cliente é tratado com atenção do começo ao fim. Ambiente climatizado, música boa, café e profissionais que entendem de estilo.</p>
-      <ul>
-        <li>Barbeiros experientes</li>
-        <li>Produtos de qualidade</li>
-        <li>Pix, cartão e dinheiro</li>
-        <li>Wi-Fi e café por conta da casa</li>
-      </ul>
+      <p class="eyebrow">Barbearia · Desde 2018</p>
+      <h1>Agende seu horário e vem ficar na <em>régua</em>.</h1>
+      <p class="lead">Degradê, corte social, barba, luzes, platinado e muito mais com o barbeiro Lele. Chame no WhatsApp e garanta o seu horário.</p>
+      <div class="actions">
+        <a class="btn js-wa" href="#">Agendar pelo WhatsApp</a>
+        <a class="btn ghost" href="#valores">Ver tabela de valores</a>
+      </div>
+      <div class="facts">
+        <div><b>Desde 2018</b>cuidando do seu visual</div>
+        <div><b>8h às 19h</b>horário de atendimento</div>
+        <div><b>Santa Maria</b>Rua Honorato Silva, 474</div>
+      </div>
     </div>
-    <div class="frame" aria-hidden="true"><div class="pole"></div></div>
+    <img class="hero-logo" src="logo.png" alt="Logo da Barbearia Lele dos Cortes">
   </div>
 </section>
 
-<section id="contato">
+<section id="valores">
+  <div class="wrap">
+    <p class="eyebrow">Tabela de valores</p>
+    <h2>Serviços e preços</h2>
+    <div class="groups">
+      <div class="group">
+        <h3>Cortes</h3>
+        <div class="row"><span>Degradê navalhado</span><b>R$ 30</b></div>
+        <div class="row"><span>Degradê normal</span><b>R$ 25</b></div>
+        <div class="row"><span>Corte social</span><b>R$ 20</b></div>
+        <div class="row"><span>Corte só máquina</span><b>R$ 15</b></div>
+        <div class="row"><span>Corte só tesoura</span><b>R$ 25</b></div>
+      </div>
+      <div class="group">
+        <h3>Barba e rosto</h3>
+        <div class="row"><span>Barba</span><b>R$ 20</b></div>
+        <div class="row"><span>Sobrancelha</span><b>R$ 10</b></div>
+        <div class="row"><span>Limpeza facial</span><b>R$ 35</b></div>
+      </div>
+      <div class="group">
+        <h3>Química e tratamento</h3>
+        <div class="row"><span>Luzes</span><b>R$ 30</b></div>
+        <div class="row"><span>Reflexo</span><b>R$ 40</b></div>
+        <div class="row"><span>Platinado</span><b>R$ 70</b></div>
+        <div class="row"><span>Inteligente</span><b>R$ 70</b></div>
+        <div class="row"><span>Botox</span><b>R$ 50</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="alt">
   <div class="wrap">
     <p class="eyebrow">Visite a gente</p>
-    <h2>Horários e local</h2>
+    <h2>Horário e endereço</h2>
     <div class="info">
       <div class="card">
-        <h3 style="margin-bottom:12px">Horário de funcionamento</h3>
-        <table class="hours">
-          <tr><td>Segunda</td><td>Fechado</td></tr>
-          <tr><td>Terça a Sexta</td><td>9h às 20h</td></tr>
-          <tr><td>Sábado</td><td>8h às 18h</td></tr>
-          <tr><td>Domingo</td><td>Fechado</td></tr>
-        </table>
+        <h3>Atendimento</h3>
+        <p class="big">8h às 19h</p>
+        <p style="margin-top:14px">WhatsApp</p>
+        <p class="big">(85) 98827-4057</p>
+        <div class="links">
+          <a class="btn js-wa" href="#">Chamar no WhatsApp</a>
+        </div>
       </div>
       <div class="card">
-        <h3 style="margin-bottom:12px">Endereço</h3>
-        <p id="endereco">Rua Exemplo, 123 – Centro<br>Sua Cidade – UF</p>
-        <p style="margin-top:16px"><a class="btn ghost js-wa" href="#">Falar no WhatsApp</a></p>
-        <p style="margin-top:12px"><a class="btn ghost" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
+        <h3>Endereço</h3>
+        <p class="big">Rua Honorato Silva, 474</p>
+        <p>Santa Maria</p>
+        <div class="links">
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+Honorato+Silva,+474,+Santa+Maria,+CE">Como chegar</a>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://instagram.com/leledoscortesof">@leledoscortesof</a>
+        </div>
       </div>
-      <iframe class="map" loading="lazy" title="Mapa"
-        src="https://www.google.com/maps?q=Rua+Exemplo,+123,+Centro&output=embed"></iframe>
+      <iframe class="map" loading="lazy" title="Mapa da barbearia"
+        src="https://www.google.com/maps?q=Rua+Honorato+Silva,+474,+Santa+Maria,+CE&output=embed"></iframe>
     </div>
   </div>
 </section>
 
-<section class="cta alt">
+<section class="cta">
   <div class="wrap">
-    <h2>Bora dar um trato no visual?</h2>
-    <p class="lead">Mande uma mensagem e garanta seu horário.</p>
+    <h2>Bora ficar na régua?</h2>
+    <p class="lead">Mande uma mensagem e garanta seu horário com o Lele.</p>
     <a class="btn js-wa" href="#">Agendar agora</a>
+    <p class="verse">“Pois nada é impossível para Deus”</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="ano"></span> Barbearia Dom Corte</span>
-    <span>Feito com navalha e capricho ✂</span>
+    <span>© <span id="ano"></span> Barbearia Lele dos Cortes</span>
+    <span>Rua Honorato Silva, 474 – Santa Maria · (85) 98827-4057</span>
   </div>
 </footer>
 
-<a class="wa js-wa" href="#" aria-label="WhatsApp">
+<a class="wa js-wa" href="#" aria-label="Chamar no WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.3-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2 0 12 0 5.5 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
 </a>
 
 <script>
-  // ===== EDITE AQUI: WhatsApp (55 + DDD + número, só dígitos) e mensagem =====
-  var WHATSAPP = "5500000000000";
-  var MENSAGEM = "Olá! Quero agendar um horário na Dom Corte.";
+  var WHATSAPP = "5585988274057";
+  var MENSAGEM = "Olá, Lele! Quero agendar um horário na barbearia.";
   var link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAGEM);
   document.querySelectorAll(".js-wa").forEach(function(a){ a.href = link; a.target = "_blank"; a.rel = "noopener"; });
   document.getElementById("ano").textContent = new Date().getFullYear();
