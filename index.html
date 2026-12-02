@@ -720,7 +720,7 @@
   // ===== Foto grande do barbeiro =====
   (function(){
     var lb = document.getElementById("lightbox"), img = document.getElementById("lb-img"), btn = document.getElementById("av-lele");
-    function abrir(){ if (!img.src) img.src = "lele-foto-grande.jpg"; lb.classList.add("open"); lb.setAttribute("aria-hidden","false"); document.body.style.overflow = "hidden"; document.getElementById("lb-close").focus(); }
+    function abrir(){ if (!img.src) img.src = "lele-foto-grande-v2.jpg"; lb.classList.add("open"); lb.setAttribute("aria-hidden","false"); document.body.style.overflow = "hidden"; document.getElementById("lb-close").focus(); }
     function fechar(){ lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); document.body.style.overflow = ""; btn.focus(); }
     btn.addEventListener("click", abrir);
     document.getElementById("lb-close").addEventListener("click", fechar);
