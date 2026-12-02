@@ -191,12 +191,13 @@
     .menu a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-size:1rem}
     .menu a::after{display:none}
     .menu .m-cta{display:block;margin-top:18px;border:0}
-    .menu .m-cta .btn{width:100%}
+    .menu .m-cta .btn{width:100%;display:flex;border:0;padding:15px;color:#1A1405}
     header{background:rgba(11,11,13,.86);backdrop-filter:blur(12px);border-color:var(--line)}
     .services,.book{grid-template-columns:1fr}
     section{padding:80px 0}
   }
   @media (min-width:861px){ .menu .m-cta{display:none} }
+  @media (max-height:720px){ .scroll-hint{display:none} }
   @media (max-width:600px){
     .cards3,.foot{grid-template-columns:1fr}
     .svc-col{padding:28px 20px}
