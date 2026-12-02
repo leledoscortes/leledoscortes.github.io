@@ -269,10 +269,10 @@
         '<div>' +
           '<div class="top"><span class="nome">' + esc(a.nome) + '</span><span class="badge ' + esc(a.status) + '">' + esc(a.status) + '</span></div>' +
           '<div class="serv">' + esc(a.servico) + (a.valor != null ? ' · <b>R$ ' + esc(a.valor) + '</b>' : '') + '</div>' +
-          '<div class="muted" style="font-size:.9rem">📱 ' + esc(a.telefone) + '</div>' +
+          (a.telefone ? '<div class="muted" style="font-size:.9rem">📱 ' + esc(a.telefone) + '</div>' : '') +
           (a.obs ? '<div class="obs">“' + esc(a.obs) + '”</div>' : '') +
           '<div class="acts">' +
-            '<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/' + tel + '?text=' + encodeURIComponent(txt) + '">WhatsApp</a>' +
+            (a.telefone ? '<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/' + tel + '?text=' + encodeURIComponent(txt) + '">WhatsApp</a>' : '') +
             (a.status !== "confirmado" && a.status !== "concluido" ? '<button class="btn ghost sm" data-id="' + a.id + '" data-s="confirmado">Confirmar</button>' : '') +
             (a.status !== "concluido" && a.status !== "cancelado" ? '<button class="btn ghost sm" data-id="' + a.id + '" data-s="concluido">Concluído</button>' : '') +
             (a.status !== "cancelado" ? '<button class="btn ghost sm" data-id="' + a.id + '" data-s="cancelado">Cancelar</button>' : '<button class="btn ghost sm" data-id="' + a.id + '" data-s="pendente">Reativar</button>') +
