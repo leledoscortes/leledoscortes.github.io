@@ -511,16 +511,22 @@
         <p>Escolha o serviço, o dia e a hora. Seu horário fica reservado na hora e o Lele confirma pelo WhatsApp.</p>
       </div>
       <ol class="steps">
-        <li>Preencha seu nome, o serviço e o horário.</li>
+        <li>Preencha seu nome, WhatsApp, serviço e horário.</li>
         <li>Toque em “Agendar horário”. O horário fica reservado só para você.</li>
         <li>Envie a mensagem pronta no WhatsApp e aguarde a confirmação.</li>
       </ol>
     </div>
     <div class="reveal">
       <form class="panel" id="form-agenda" novalidate>
-        <div class="field">
-          <label for="f-nome">Seu nome</label>
-          <input id="f-nome" name="nome" autocomplete="name" placeholder="Ex.: João Silva" maxlength="80" required>
+        <div class="two">
+          <div class="field">
+            <label for="f-nome">Seu nome</label>
+            <input id="f-nome" name="nome" autocomplete="name" placeholder="Ex.: João Silva" maxlength="80" required>
+          </div>
+          <div class="field">
+            <label for="f-tel">Seu WhatsApp</label>
+            <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(85) 99999-9999" maxlength="20" required>
+          </div>
         </div>
         <div class="field">
           <label for="f-servico">Serviço</label>
@@ -745,12 +751,14 @@
     form.addEventListener("submit", function(e){
       e.preventDefault();
       var nome = form.nome.value.trim();
+      var tel = form.telefone.value.replace(/\D/g, "");
       var faltando = [];
       if (nome.length < 2) faltando.push(form.nome);
+      if (tel.length < 10 || tel.length > 13) faltando.push(form.telefone);
       if (!serv.value) faltando.push(serv);
       if (!data.value) faltando.push(data);
       if (!hora.value) faltando.push(hora);
-      if (faltando.length){ alert("Preencha nome, serviço, dia e horário."); faltando[0].focus(); return; }
+      if (faltando.length){ alert("Preencha nome, WhatsApp (com DDD), serviço, dia e horário."); faltando[0].focus(); return; }
 
       var p = data.value.split("-");
       var dt = new Date(+p[0], +p[1]-1, +p[2]);
@@ -758,6 +766,7 @@
       var servicos = serv.value + (extra.value ? " + " + extra.value : "");
       var msg = "Olá, Lele! Quero agendar um horário:\n\n" +
         "👤 Nome: " + nome + "\n" +
+        "📱 WhatsApp: " + form.telefone.value.trim() + "\n" +
         "✂️ Serviço: " + servicos + "\n" +
         "📅 Dia: " + dia + "\n" +
         "🕒 Horário: " + hora.value + "\n" +
@@ -766,7 +775,7 @@
         "\n\nPode confirmar?";
 
       var registro = {
-        nome: nome, servico: servicos,
+        nome: nome, telefone: form.telefone.value.trim(), servico: servicos,
         valor: preco(serv) + preco(extra), data: data.value, hora: hora.value,
         obs: form.obs.value.trim() || null
       };
