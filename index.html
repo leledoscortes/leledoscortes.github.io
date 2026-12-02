@@ -147,6 +147,15 @@
   .field{display:grid;gap:6px}
   .field label{font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .dias{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#3F3F46 transparent}
+  .dia{flex:none;width:66px;scroll-snap-align:start;display:grid;justify-items:center;gap:1px;padding:10px 4px;cursor:pointer;
+    background:var(--block);border:1px solid var(--line);border-radius:12px;color:var(--muted);font:inherit;transition:border-color .2s,background .2s}
+  .dia small{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em}
+  .dia b{font-size:1.25rem;color:var(--text);line-height:1.2}
+  .dia span{font-size:.7rem}
+  .dia:hover{border-color:#52525B}
+  .dia[aria-checked=true]{background:linear-gradient(180deg,var(--gold-l),var(--gold));border-color:var(--gold);color:#1A1405}
+  .dia[aria-checked=true] b{color:#1A1405}
   input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--block);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color-scheme:dark;transition:border-color .2s}
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15)}
   textarea{resize:vertical;min-height:70px}
@@ -562,15 +571,14 @@
             <option data-p="35">Limpeza facial</option>
           </select>
         </div>
-        <div class="two">
-          <div class="field">
-            <label for="f-data">Dia</label>
-            <input id="f-data" name="data" type="date" required>
-          </div>
-          <div class="field">
-            <label for="f-hora">Horário</label>
-            <select id="f-hora" name="hora" required><option value="">Escolha</option></select>
-          </div>
+        <div class="field">
+          <label id="l-dias">Dia <span style="font-weight:400">(próximos 15 dias)</span></label>
+          <input id="f-data" name="data" type="hidden">
+          <div class="dias" id="f-dias" role="radiogroup" aria-labelledby="l-dias"></div>
+        </div>
+        <div class="field">
+          <label for="f-hora">Horário</label>
+          <select id="f-hora" name="hora" required><option value="">Escolha</option></select>
         </div>
         <div class="field">
           <label for="f-obs">Observação (opcional)</label>
@@ -696,9 +704,27 @@
 
     function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
     var hoje = new Date();
-    data.min = iso(hoje);
-    var max = new Date(); max.setDate(max.getDate()+60); data.max = iso(max);
     data.value = iso(hoje);
+
+    // ===== Botões dos próximos 15 dias =====
+    var DIAS = 15;
+    var boxDias = document.getElementById("f-dias");
+    var SEM = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+    var MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+    for (var i = 0; i < DIAS; i++){
+      var d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + i);
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "dia"; b.setAttribute("role","radio"); b.dataset.v = iso(d);
+      b.innerHTML = "<small>" + (i === 0 ? "Hoje" : i === 1 ? "Amanhã" : SEM[d.getDay()]) + "</small><b>" + d.getDate() + "</b><span>" + MES[d.getMonth()] + "</span>";
+      b.addEventListener("click", function(){
+        data.value = this.dataset.v; hora.value = "";
+        data.dispatchEvent(new Event("change"));
+      });
+      boxDias.appendChild(b);
+    }
+    function marcarDia(){
+      boxDias.querySelectorAll(".dia").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.v === data.value ? "true" : "false"); });
+    }
 
     var SB_URL = "https://aqhorlgqnzibylrzravy.supabase.co";
     var SB_KEY = "sb_publishable_yiPvcmPlgjsMcE6fSx1Umg_jWl197B_";
@@ -707,6 +733,7 @@
 
     function carregarOcupados(){
       var dia = data.value;
+      marcarDia();
       ocupados = [];
       if (!dia){ preencherHoras(); return; }
       fetch(SB_URL + "/rest/v1/rpc/lele_horarios_ocupados", {method:"POST", headers:SB_HEAD, body:JSON.stringify({dia:dia})})
