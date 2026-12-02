@@ -57,7 +57,7 @@
   header.solid{background:rgba(11,11,13,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
   .nav{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
   .brand{display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;font-weight:700;font-size:1rem;letter-spacing:.06em;justify-self:start}
-  .brand svg{width:40px;height:40px}
+  .brand img{width:40px;height:40px;border-radius:50%}
   .menu{display:flex;gap:34px;list-style:none;font-size:.88rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .menu a{position:relative;padding:6px 0;transition:color .2s}
   .menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
@@ -78,10 +78,11 @@
   .hero::before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;
     background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 90px)}
   .hero-inner{position:relative;max-width:760px}
-  .hero-logo{width:min(340px,72vw);height:auto;margin:0 auto;animation:logoIn 1.4s cubic-bezier(.2,.7,.2,1) both;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
-  .hero-logo .shine{animation:shine 5s ease-in-out 1.6s infinite}
+  .hero-logo{width:min(340px,72vw);aspect-ratio:1;margin:0 auto;position:relative;border-radius:50%;
+    animation:logoIn 1.4s cubic-bezier(.2,.7,.2,1) both;
+    box-shadow:0 0 0 3px rgba(212,175,55,.55),0 0 0 9px rgba(212,175,55,.08),0 30px 70px rgba(0,0,0,.7),0 0 90px rgba(212,175,55,.18)}
+  .hero-logo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
   @keyframes logoIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
-  @keyframes shine{0%,70%{transform:translateX(-420px)}100%{transform:translateX(420px)}}
   .hero h1{font-size:clamp(2rem,5.5vw,3.6rem);margin:30px 0 12px}
   .hero p{color:var(--muted);font-size:clamp(1rem,2vw,1.15rem);max-width:520px;margin:0 auto}
   .hero .actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
@@ -364,7 +365,7 @@
 <header id="topo">
   <div class="wrap nav">
     <a href="#inicio" class="brand" aria-label="Lele dos Cortes – início">
-      <svg viewBox="0 0 400 400"><use href="#logo"/></svg>
+      <img src="logo.png" alt="" width="40" height="40">
       <span class="gold-text">LELE DOS CORTES</span>
     </a>
     <ul class="menu" id="menu">
@@ -384,7 +385,7 @@
 <!-- ===== Hero ===== -->
 <section class="hero" id="inicio">
   <div class="hero-inner">
-    <svg class="hero-logo" viewBox="0 0 400 400" role="img" aria-label="Emblema da Barbearia Lele dos Cortes"><use href="#logo"/></svg>
+    <div class="hero-logo"><img src="logo.png" alt="Logo da Barbearia Lele dos Cortes" width="400" height="400"></div>
     <h1 class="fade-up d1"><span class="gold-text">Vem ficar na régua</span></h1>
     <p class="fade-up d2">Degradê, barba na navalha e química com quem entende de estilo. Desde 2018 em Santa Maria.</p>
     <div class="actions fade-up d3">
