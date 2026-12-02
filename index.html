@@ -125,8 +125,11 @@
   .team{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
   .barber{width:300px;background:var(--block);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:center;transition:border-color .25s}
   .barber:hover{border-color:rgba(212,175,55,.5)}
-  .avatar{height:240px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 35%,#24242A,#0F0F11 75%);border-bottom:1px solid var(--line)}
-  .avatar svg{width:150px;height:150px}
+  .avatar{aspect-ratio:1/1;position:relative;overflow:hidden;background:#0F0F11;border-bottom:2px solid var(--gold)}
+  .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .6s ease}
+  .avatar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,11,13,.55));pointer-events:none}
+  .barber:hover .avatar img{transform:scale(1.04)}
+  .barber{width:340px}
   .barber .info{padding:24px 24px 28px}
   .barber h3{font-size:1.25rem}
   .barber .role{color:var(--gold);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin:4px 0 12px}
@@ -238,7 +241,6 @@
     .feature .ico svg{width:24px;height:24px}
     .feature h3{margin:0}
     .barber{width:100%}
-    .avatar{height:200px}
     .foot{gap:36px}
     .copy{margin-top:48px;padding-bottom:calc(24px + 72px + env(safe-area-inset-bottom))}
     /* campos com 16px para o iPhone não dar zoom */
@@ -488,18 +490,7 @@
     <div class="team">
       <div class="barber reveal">
         <div class="avatar">
-          <svg viewBox="0 0 160 160" aria-hidden="true">
-            <defs><clipPath id="av-c"><circle cx="80" cy="80" r="74"/></clipPath></defs>
-            <circle cx="80" cy="80" r="78" fill="url(#g-gold)"/>
-            <circle cx="80" cy="80" r="74" fill="#18181C"/>
-            <g clip-path="url(#av-c)">
-              <path d="M22 160c4-34 28-50 58-50s54 16 58 50z" fill="#26262C"/>
-              <path d="M60 104h40v14c0 8-40 8-40 0z" fill="#3A3A42"/>
-              <ellipse cx="80" cy="74" rx="27" ry="31" fill="#4A4A54"/>
-              <path d="M53 66c0-20 12-31 27-31s27 11 27 31c-6-6-14-8-27-8s-21 2-27 8z" fill="#111114"/>
-              <path d="M56 84c2 16 12 24 24 24s22-8 24-24c-4 6-10 8-24 8s-20-2-24-8z" fill="#111114"/>
-            </g>
-          </svg>
+          <img src="lele-foto.jpg" alt="Lele, barbeiro da Lele dos Cortes, fazendo um corte" width="857" height="857" loading="lazy">
         </div>
         <div class="info">
           <h3>Lele</h3>
