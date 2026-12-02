@@ -91,19 +91,13 @@
   <form id="login" class="card" hidden>
     <img src="logo.png" alt="Logo Lele dos Cortes">
     <h1>Painel de agendamentos</h1>
-    <div class="tabs"><button type="button" class="on" data-m="entrar">Entrar</button><button type="button" data-m="criar">Criar acesso</button></div>
-    <label>E-mail<input type="email" id="l-email" autocomplete="email" required></label>
-    <label>Senha<input type="password" id="l-senha" autocomplete="current-password" minlength="6" required></label>
+    <p class="muted" id="l-intro" style="text-align:center"></p>
+    <label>Palavra-chave<input type="password" id="l-chave" autocomplete="current-password" required></label>
+    <label id="l-conf-box" hidden>Repita a palavra-chave<input type="password" id="l-conf" autocomplete="new-password"></label>
+    <label style="display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="l-lembrar" checked style="width:auto"> Lembrar neste aparelho</label>
     <button class="btn" type="submit" id="l-btn">Entrar</button>
     <div class="msg" id="l-msg" hidden></div>
   </form>
-
-  <!-- SEM PERMISSÃO -->
-  <div id="sem-acesso" class="card" hidden style="max-width:480px;margin:60px auto;text-align:center;display:grid;gap:12px">
-    <h2>Acesso aguardando liberação</h2>
-    <p class="muted">Sua conta <b id="sa-email"></b> foi criada, mas ainda não tem permissão para ver os agendamentos. Peça a liberação e depois toque em “Tentar de novo”.</p>
-    <button class="btn" id="btn-tentar">Tentar de novo</button>
-  </div>
 
   <!-- PAINEL -->
   <main id="painel" hidden>
@@ -131,63 +125,67 @@
   </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
-  var sb = supabase.createClient("https://aqhorlgqnzibylrzravy.supabase.co", "sb_publishable_yiPvcmPlgjsMcE6fSx1Umg_jWl197B_");
+  var SB = "https://aqhorlgqnzibylrzravy.supabase.co/rest/v1/rpc/";
+  var KEY = "sb_publishable_yiPvcmPlgjsMcE6fSx1Umg_jWl197B_";
   var $ = function(id){ return document.getElementById(id); };
-  var modo = "entrar", filtro = "hoje", timer = null;
+  var filtro = "hoje", timer = null, chave = "", criando = false;
+  var ERROS = { chave: "Palavra-chave incorreta.", bloqueado: "Muitas tentativas erradas. Espere 15 minutos e tente de novo.",
+    sem_chave: "A palavra-chave ainda não foi criada.", existe: "A palavra-chave já foi criada. Entre com ela.",
+    curta: "A palavra-chave precisa ter pelo menos 6 caracteres.", ocupado: "Não dá para reativar: esse horário já foi reservado por outra pessoa." };
+
+  function rpc(fn, args){
+    return fetch(SB + fn, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(args || {}) })
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.message || "Erro de conexão"); return j; }); });
+  }
+  function guardar(c){ try { c ? localStorage.setItem("lele_chave", c) : localStorage.removeItem("lele_chave"); } catch(e){} }
+  function lida(){ try { return localStorage.getItem("lele_chave") || ""; } catch(e){ return ""; } }
 
   function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
-  function show(id){ ["login","sem-acesso","painel"].forEach(function(x){ $(x).hidden = x !== id; }); $("user-box").hidden = id === "login"; }
+  function show(id){ ["login","painel"].forEach(function(x){ $(x).hidden = x !== id; }); $("user-box").hidden = id === "login"; }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function lmsg(t, err){ var m = $("l-msg"); m.hidden = !t; m.textContent = t || ""; m.className = "msg" + (err ? " err" : ""); }
 
-  // ---- Login / criar acesso
-  document.querySelectorAll(".tabs button").forEach(function(b){
-    b.addEventListener("click", function(){
-      modo = b.dataset.m;
-      document.querySelectorAll(".tabs button").forEach(function(x){ x.classList.toggle("on", x === b); });
-      $("l-btn").textContent = modo === "entrar" ? "Entrar" : "Criar acesso";
-      $("l-senha").autocomplete = modo === "entrar" ? "current-password" : "new-password";
-      lmsg("");
-    });
-  });
-  $("login").addEventListener("submit", async function(e){
-    e.preventDefault();
-    var email = $("l-email").value.trim(), senha = $("l-senha").value;
-    $("l-btn").disabled = true; lmsg("");
-    try {
-      if (modo === "criar"){
-        var r = await sb.auth.signUp({ email: email, password: senha, options: { emailRedirectTo: location.href.split("#")[0] } });
-        if (r.error) throw r.error;
-        if (!r.data.session){ lmsg("Acesso criado! Se chegar um e-mail de confirmação, confirme. Depois peça a liberação e entre aqui com seu e-mail e senha."); return; }
-      } else {
-        var r2 = await sb.auth.signInWithPassword({ email: email, password: senha });
-        if (r2.error) throw r2.error;
-      }
-      await iniciar();
-    } catch(err){
-      var t = (err && err.message) || "Erro";
-      if (/Invalid login/i.test(t)) t = "E-mail ou senha incorretos.";
-      else if (/not confirmed/i.test(t)) t = "E-mail ainda não confirmado. Peça a liberação do acesso.";
-      else if (/already registered/i.test(t)) t = "Esse e-mail já tem acesso. Use a aba Entrar.";
-      else if (/Password should be/i.test(t)) t = "A senha precisa ter pelo menos 6 caracteres.";
-      lmsg(t, true);
-    } finally { $("l-btn").disabled = false; }
-  });
-  $("btn-sair").addEventListener("click", async function(){ clearInterval(timer); await sb.auth.signOut(); show("login"); });
-  $("btn-tentar").addEventListener("click", iniciar);
-  $("btn-atualizar").addEventListener("click", carregar);
+  function telaLogin(){
+    rpc("lele_painel_existe").then(function(existe){
+      criando = !existe;
+      $("l-intro").textContent = criando ? "Primeiro acesso: crie a palavra-chave do painel. Guarde bem, ela é a única forma de entrar." : "Digite a palavra-chave para ver os agendamentos.";
+      $("l-conf-box").hidden = !criando;
+      $("l-chave").autocomplete = criando ? "new-password" : "current-password";
+      $("l-btn").textContent = criando ? "Criar palavra-chave e entrar" : "Entrar";
+      show("login"); $("l-chave").focus();
+    }).catch(function(e){ show("login"); lmsg("Sem conexão: " + e.message, true); });
+  }
 
-  async function iniciar(){
-    var s = (await sb.auth.getSession()).data.session;
-    if (!s){ show("login"); return; }
-    var adm = await sb.rpc("lele_is_admin");
-    if (adm.error || !adm.data){ $("sa-email").textContent = s.user.email; show("sem-acesso"); return; }
+  $("login").addEventListener("submit", function(e){
+    e.preventDefault();
+    var c = $("l-chave").value;
+    lmsg("");
+    if (criando){
+      if (c.length < 6) return lmsg(ERROS.curta, true);
+      if (c !== $("l-conf").value) return lmsg("As duas palavras-chave não são iguais.", true);
+    }
+    $("l-btn").disabled = true;
+    var passo = criando ? rpc("lele_painel_criar", { chave: c }) : Promise.resolve({ ok: true });
+    passo.then(function(r){
+      if (!r.ok) throw new Error(ERROS[r.erro] || r.erro);
+      chave = c;
+      return carregar(true);
+    }).then(function(ok){
+      if (!ok) return;
+      guardar($("l-lembrar").checked ? chave : "");
+      $("l-chave").value = ""; $("l-conf").value = "";
+      entrar();
+    }).catch(function(err){ lmsg(err.message, true); if (criando) telaLogin(); })
+      .then(function(){ $("l-btn").disabled = false; });
+  });
+  $("btn-sair").addEventListener("click", function(){ clearInterval(timer); chave = ""; guardar(""); telaLogin(); });
+  $("btn-atualizar").addEventListener("click", function(){ carregar(); });
+
+  function entrar(){
     show("painel");
-    carregar();
-    clearInterval(timer); timer = setInterval(carregar, 60000);
+    clearInterval(timer); timer = setInterval(function(){ carregar(); }, 60000);
   }
 
   // ---- Filtros
@@ -195,25 +193,34 @@
     c.addEventListener("click", function(){ filtro = c.dataset.f; $("f-dia").value = ""; marcar(); carregar(); });
   });
   $("f-dia").addEventListener("change", function(){ if ($("f-dia").value){ filtro = "dia"; marcar(); carregar(); } });
-  $("f-status").addEventListener("change", carregar);
+  $("f-status").addEventListener("change", function(){ carregar(); });
   function marcar(){ document.querySelectorAll(".chip").forEach(function(c){ c.classList.toggle("on", c.dataset.f === filtro); }); }
 
   // ---- Lista
-  async function carregar(){
-    var hoje = new Date(), amanha = new Date(); amanha.setDate(amanha.getDate()+1);
-    var q = sb.from("lele_agendamentos").select("*");
-    if (filtro === "hoje") q = q.eq("data", iso(hoje));
-    else if (filtro === "amanha") q = q.eq("data", iso(amanha));
-    else if (filtro === "proximos") q = q.gte("data", iso(hoje));
-    else if (filtro === "passados") q = q.lt("data", iso(hoje));
-    else if (filtro === "dia") q = q.eq("data", $("f-dia").value);
-    if ($("f-status").value) q = q.eq("status", $("f-status").value);
-    var asc = filtro !== "passados";
-    q = q.order("data", {ascending: asc}).order("hora", {ascending: true}).limit(500);
-    var r = await q;
-    if (r.error){ $("p-erro").hidden = false; $("p-erro").textContent = "Erro ao carregar: " + r.error.message; return; }
-    $("p-erro").hidden = true;
-    render(r.data || []);
+  // retorna true se carregou; no login, lança erro de palavra-chave
+  function carregar(doLogin){
+    var hoje = new Date(), amanha = new Date(), ontem = new Date();
+    amanha.setDate(amanha.getDate()+1); ontem.setDate(ontem.getDate()-1);
+    var de = null, ate = null;
+    if (filtro === "hoje"){ de = ate = iso(hoje); }
+    else if (filtro === "amanha"){ de = ate = iso(amanha); }
+    else if (filtro === "proximos"){ de = iso(hoje); }
+    else if (filtro === "passados"){ ate = iso(ontem); }
+    else if (filtro === "dia"){ de = ate = $("f-dia").value; }
+    return rpc("lele_painel_listar", { chave: chave, de: de, ate: ate, st: $("f-status").value || null }).then(function(r){
+      if (!r.ok){
+        if (doLogin) throw new Error(ERROS[r.erro] || r.erro);
+        clearInterval(timer); guardar(""); telaLogin(); lmsg(ERROS[r.erro] || r.erro, true); return false;
+      }
+      var l = r.dados || [];
+      if (filtro === "passados") l.reverse();
+      $("p-erro").hidden = true;
+      render(l);
+      return true;
+    }).catch(function(e){
+      if (doLogin) throw e;
+      $("p-erro").hidden = false; $("p-erro").textContent = "Erro ao carregar: " + e.message; return false;
+    });
   }
 
   function render(l){
@@ -251,20 +258,21 @@
     box.innerHTML = html;
   }
 
-  $("lista").addEventListener("click", async function(e){
+  $("lista").addEventListener("click", function(e){
     var b = e.target.closest("button[data-id]"); if (!b) return;
     if (b.dataset.s === "cancelado" && !confirm("Cancelar este agendamento? O horário fica livre de novo no site.")) return;
     b.disabled = true;
-    var r = await sb.from("lele_agendamentos").update({ status: b.dataset.s }).eq("id", b.dataset.id);
-    if (r.error){
-      alert(r.error.code === "23505" ? "Não dá para reativar: esse horário já foi reservado por outra pessoa." : "Erro: " + r.error.message);
-      b.disabled = false; return;
-    }
-    carregar();
+    rpc("lele_painel_status", { chave: chave, ag_id: b.dataset.id, novo: b.dataset.s }).then(function(r){
+      if (!r.ok){ alert(ERROS[r.erro] || ("Erro: " + r.erro)); b.disabled = false; return; }
+      carregar();
+    }).catch(function(err){ alert("Erro: " + err.message); b.disabled = false; });
   });
 
-  sb.auth.onAuthStateChange(function(ev){ if (ev === "SIGNED_OUT") show("login"); });
-  iniciar();
+  // entrada: usa a palavra-chave lembrada, se houver
+  chave = lida();
+  if (chave){
+    carregar(true).then(function(ok){ if (ok) entrar(); }).catch(function(){ chave = ""; guardar(""); telaLogin(); });
+  } else telaLogin();
 })();
 </script>
 </body>
