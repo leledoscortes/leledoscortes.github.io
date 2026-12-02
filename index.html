@@ -4,296 +4,588 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barbearia Lele dos Cortes</title>
-<meta name="description" content="Barbearia Lele dos Cortes – Rua Honorato Silva, 474, Santa Maria. Das 8h às 19h. Agende pelo WhatsApp (85) 98827-4057.">
+<meta name="description" content="Barbearia Lele dos Cortes – Rua Honorato Silva, 474, Santa Maria. Das 8h às 19h. Agende online ou pelo WhatsApp (85) 98827-4057.">
+<meta name="theme-color" content="#0B0B0D">
 <meta property="og:title" content="Barbearia Lele dos Cortes">
 <meta property="og:description" content="Agende seu horário e vem ficar na régua. (85) 98827-4057">
 <meta property="og:image" content="logo.png">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0a09; --bg2:#141210; --card:#1a1714; --line:#2c2620;
-    --text:#f4efe8; --muted:#b0a596; --gold:#e8952f; --gold2:#f4ad52;
+    --bg:#0B0B0D; --block:#141417; --block2:#1B1B1F; --line:#27272A;
+    --gold:#D4AF37; --gold-l:#F3D57A; --gold-d:#8C6A1C;
+    --text:#F4F4F5; --muted:#A1A1AA;
+    --radius:16px; --header:68px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   [hidden]{display:none!important}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header)}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1}
-  h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:.35em}
-  .eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;font-weight:700}
-  .lead{color:var(--muted);max-width:560px}
-  section{padding:88px 0}
+  img,svg{display:block}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.15;letter-spacing:.02em}
+  section{padding:110px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 56px}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--gold);letter-spacing:.28em;text-transform:uppercase;font-size:.74rem;font-weight:600}
+  .eyebrow::before,.eyebrow::after{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .eyebrow::after{transform:scaleX(-1)}
+  .sec-head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:14px 0 12px}
+  .sec-head p{color:var(--muted)}
+  .gold-text{background:linear-gradient(180deg,var(--gold-l),var(--gold) 55%,var(--gold-d));-webkit-background-clip:text;background-clip:text;color:transparent}
 
-  header{position:sticky;top:0;z-index:10;background:rgba(11,10,9,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:"Playfair Display",serif;font-weight:900;font-size:1.15rem}
-  .brand img{width:42px;height:42px}
-  .brand span{color:var(--gold)}
-  .nav ul{display:flex;gap:28px;list-style:none;font-size:.92rem;color:var(--muted)}
-  .nav ul a:hover{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1006;font-weight:700;padding:12px 22px;border-radius:999px;transition:.2s}
-  .btn:hover{background:var(--gold2);transform:translateY(-1px)}
-  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:600}
-  .btn.ghost:hover{border-color:var(--gold)}
-  .nav .btn{padding:9px 18px;font-size:.9rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 .95rem Inter,sans-serif;letter-spacing:.04em;
+    padding:14px 28px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;
+    color:#1A1405;background:linear-gradient(180deg,var(--gold-l),var(--gold) 50%,#B8922A);box-shadow:0 6px 24px rgba(212,175,55,.22),inset 0 1px 0 rgba(255,255,255,.5)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,175,55,.32),inset 0 1px 0 rgba(255,255,255,.5)}
+  .btn:disabled{opacity:.6;cursor:default;transform:none}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold-l)}
+  .btn.sm{padding:10px 20px;font-size:.88rem}
 
-  .hero{min-height:calc(100vh - 66px);display:flex;align-items:center;
-    background:radial-gradient(ellipse at 78% 40%,rgba(232,149,47,.18),transparent 55%),var(--bg)}
-  .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
-  .hero h1{font-size:clamp(2.6rem,6.5vw,4.8rem);margin:14px 0 20px}
-  .hero h1 em{color:var(--gold);font-style:normal}
-  .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .hero-logo{width:100%;max-width:380px;justify-self:center;filter:drop-shadow(0 20px 50px rgba(232,149,47,.25))}
-  .facts{display:flex;flex-wrap:wrap;gap:36px;margin-top:48px;color:var(--muted);font-size:.9rem}
-  .facts b{display:block;font-family:"Playfair Display",serif;color:var(--text);font-size:1.6rem}
+  /* ===== Header ===== */
+  header{position:fixed;inset:0 0 auto;height:var(--header);z-index:50;transition:background .3s,border-color .3s,transform .3s;border-bottom:1px solid transparent}
+  header.solid{background:rgba(11,11,13,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+  .nav{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;font-weight:700;font-size:1rem;letter-spacing:.06em;justify-self:start}
+  .brand svg{width:40px;height:40px}
+  .menu{display:flex;gap:34px;list-style:none;font-size:.88rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .menu a{position:relative;padding:6px 0;transition:color .2s}
+  .menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+  .menu a:hover{color:var(--text)} .menu a:hover::after{transform:scaleX(1)}
+  .nav-cta{justify-self:end;display:flex;align-items:center;gap:12px}
+  .burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--block);cursor:pointer;place-items:center}
+  .burger span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;position:relative;transition:.25s}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--text);border-radius:2px;transition:.25s}
+  .burger span::before{top:-6px} .burger span::after{top:6px}
+  .burger[aria-expanded=true] span{background:transparent}
+  .burger[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}
+  .burger[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
 
-  .groups{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:40px}
-  .group{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
-  .group h3{font-size:1.3rem;margin-bottom:14px;color:var(--gold)}
-  .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
-  .row:last-child{border-bottom:0}
-  .row b{color:var(--gold2);white-space:nowrap}
+  /* ===== Hero ===== */
+  .hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:calc(var(--header) + 20px) 20px 90px;
+    background:radial-gradient(ellipse 60% 50% at 50% 42%,rgba(212,175,55,.13),transparent 70%),
+      radial-gradient(ellipse 100% 60% at 50% 100%,#141417,transparent 70%),var(--bg)}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;
+    background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 90px)}
+  .hero-inner{position:relative;max-width:760px}
+  .hero-logo{width:min(340px,72vw);height:auto;margin:0 auto;animation:logoIn 1.4s cubic-bezier(.2,.7,.2,1) both;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+  .hero-logo .shine{animation:shine 5s ease-in-out 1.6s infinite}
+  @keyframes logoIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+  @keyframes shine{0%,70%{transform:translateX(-420px)}100%{transform:translateX(420px)}}
+  .hero h1{font-size:clamp(2rem,5.5vw,3.6rem);margin:30px 0 12px}
+  .hero p{color:var(--muted);font-size:clamp(1rem,2vw,1.15rem);max-width:520px;margin:0 auto}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
+  .fade-up{animation:fadeUp .9s ease both}
+  .d1{animation-delay:.5s}.d2{animation-delay:.7s}.d3{animation-delay:.9s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;color:var(--muted);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;animation:fadeUp 1s ease 1.3s both}
+  .mouse{width:22px;height:34px;border:1.5px solid var(--muted);border-radius:12px;position:relative}
+  .mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:wheel 1.8s ease-in-out infinite}
+  @keyframes wheel{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
 
-  .alt{background:var(--bg2);border-block:1px solid var(--line)}
-  .info{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:40px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
-  .card h3{margin-bottom:12px}
-  .card p{color:var(--muted)}
-  .card .big{font-size:1.4rem;color:var(--text);font-weight:700}
-  .card .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .map{border:0;width:100%;height:100%;min-height:280px;border-radius:16px}
+  /* ===== Serviços ===== */
+  .services{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .svc-col{background:var(--block);border:1px solid var(--line);border-radius:var(--radius);padding:38px 36px}
+  .svc-col h3{display:flex;align-items:center;gap:14px;font-size:1.35rem;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .svc-col h3 svg{width:30px;height:30px;color:var(--gold);flex:none}
+  .svc{padding:14px 0}
+  .svc + .svc{border-top:1px solid rgba(39,39,42,.6)}
+  .svc-row{display:flex;align-items:baseline;gap:12px}
+  .svc-name{font-weight:600;white-space:nowrap}
+  .svc-dots{flex:1;border-bottom:2px dotted #3F3F46;transform:translateY(-4px);min-width:20px}
+  .svc-price{font-weight:700;color:var(--gold-l);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .svc-time{font-size:.8rem;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:6px}
+  .svc-time svg{width:13px;height:13px}
+  .svc-sub{font-family:Cinzel,serif;color:var(--gold);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin:22px 0 4px}
+  .svc-note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:26px}
 
-  .book{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start;margin-top:8px}
-  .steps{list-style:none;margin-top:24px;display:grid;gap:14px;counter-reset:s}
+  /* ===== Estrutura ===== */
+  .alt{background:var(--block);border-block:1px solid var(--line)}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .feature{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:38px 30px;text-align:center;transition:border-color .25s,transform .25s}
+  .feature:hover{border-color:rgba(212,175,55,.5);transform:translateY(-4px)}
+  .ico{width:68px;height:68px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 30% 25%,#2A2A2F,#121214);border:1px solid #3A3320;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(0,0,0,.4)}
+  .ico svg{width:30px;height:30px;color:var(--gold)}
+  .feature h3{font-size:1.15rem;margin-bottom:10px}
+  .feature p{color:var(--muted);font-size:.95rem}
+
+  /* ===== Equipe ===== */
+  .team{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+  .barber{width:300px;background:var(--block);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:center;transition:border-color .25s}
+  .barber:hover{border-color:rgba(212,175,55,.5)}
+  .avatar{height:240px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 35%,#24242A,#0F0F11 75%);border-bottom:1px solid var(--line)}
+  .avatar svg{width:150px;height:150px}
+  .barber .info{padding:24px 24px 28px}
+  .barber h3{font-size:1.25rem}
+  .barber .role{color:var(--gold);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin:4px 0 12px}
+  .barber p{color:var(--muted);font-size:.92rem;margin-bottom:20px}
+  .barber .ig{display:inline-block;color:var(--muted);font-size:.85rem;margin-top:12px}
+  .barber .ig:hover{color:var(--gold-l)}
+
+  /* ===== Agendamento ===== */
+  .book{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+  .book .sec-head{text-align:left;margin:0 0 24px}
+  .book .eyebrow::before{display:none}
+  .steps{list-style:none;display:grid;gap:16px;counter-reset:s}
   .steps li{display:flex;gap:14px;align-items:flex-start;color:var(--muted)}
-  .steps li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1006;font-weight:700;display:grid;place-items:center}
-  form.card{display:grid;gap:16px}
+  .steps li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#1A1405;font-weight:700;font-size:.85rem;display:grid;place-items:center}
+  .panel{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  form.panel{display:grid;gap:16px}
   .field{display:grid;gap:6px}
-  .field label{font-size:.85rem;font-weight:600;color:var(--muted)}
+  .field label{font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color-scheme:dark}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+  input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--block);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color-scheme:dark;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15)}
   textarea{resize:vertical;min-height:70px}
-  .total{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px dashed var(--line)}
-  .total b{color:var(--gold2);font-size:1.2rem}
-  form .btn{justify-content:center;border:0;cursor:pointer;font-size:1rem;padding:14px}
+  .total{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:10px;background:var(--block);border:1px dashed #3F3F46}
+  .total b{color:var(--gold-l);font-size:1.25rem}
   .note{font-size:.8rem;color:var(--muted);text-align:center}
-  @media (max-width:820px){.book{grid-template-columns:1fr}}
-  @media (max-width:420px){.two{grid-template-columns:1fr}}
+  #agenda-ok{text-align:center;display:grid;gap:14px}
+  #agenda-ok h3{color:var(--gold-l)}
 
-  .cta{text-align:center}
-  .cta .lead{margin:0 auto 28px}
-  .verse{margin-top:22px;color:var(--muted);font-style:italic}
+  /* ===== Rodapé ===== */
+  footer{background:var(--block);border-top:1px solid var(--line);padding:90px 0 0}
+  .foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+  .fcol h3{font-size:1.05rem;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .fcol h3 svg{width:20px;height:20px;color:var(--gold)}
+  .fcol p,.fcol li{color:var(--muted);font-size:.95rem}
+  .map{border:0;width:100%;height:200px;border-radius:12px;margin-top:16px;filter:grayscale(.85) contrast(1.05) brightness(.9)}
+  .hours{list-style:none}
+  .hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+  .hours li b{color:var(--text);font-weight:600}
+  .contact{list-style:none;display:grid;gap:12px}
+  .contact a{display:flex;align-items:center;gap:12px;transition:color .2s}
+  .contact a:hover{color:var(--gold-l)}
+  .contact svg{width:20px;height:20px;color:var(--gold);flex:none}
+  .copy{margin-top:70px;border-top:1px solid var(--line);padding:24px 0;color:#71717A;font-size:.82rem}
+  .copy .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+  .copy a{text-decoration:underline}
 
-  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  .wa{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:50%;background:#1F8F4E;display:grid;place-items:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:40;opacity:.9;transition:transform .2s,opacity .2s}
+  .wa:hover{transform:scale(1.06);opacity:1}
+  .wa svg{width:26px;height:26px;fill:#fff}
 
-  .wa{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:20}
-  .wa svg{width:30px;height:30px;fill:#fff}
+  /* revelar ao rolar */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
 
-  @media (max-width:820px){
-    .nav ul{display:none}
-    .brand .name{display:none}
-    .hero .wrap{grid-template-columns:1fr;gap:28px;padding-block:40px}
-    .hero-logo{max-width:220px;order:-1}
-    section{padding:64px 0}
+  @media (max-width:960px){
+    .cards3{grid-template-columns:1fr 1fr}
+    .foot{grid-template-columns:1fr 1fr}
+    .foot .fcol:first-child{grid-column:1/-1}
+  }
+  @media (max-width:860px){
+    .nav{grid-template-columns:1fr auto}
+    .burger{display:grid}
+    .nav-cta .btn{display:none}
+    .menu{position:fixed;top:var(--header);left:0;right:0;flex-direction:column;gap:0;padding:8px 20px 24px;
+      background:rgba(11,11,13,.97);border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
+    .menu.open{transform:none;opacity:1;pointer-events:auto}
+    .menu a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-size:1rem}
+    .menu a::after{display:none}
+    .menu .m-cta{display:block;margin-top:18px;border:0}
+    .menu .m-cta .btn{width:100%}
+    header{background:rgba(11,11,13,.86);backdrop-filter:blur(12px);border-color:var(--line)}
+    .services,.book{grid-template-columns:1fr}
+    section{padding:80px 0}
+  }
+  @media (min-width:861px){ .menu .m-cta{display:none} }
+  @media (max-width:600px){
+    .cards3,.foot{grid-template-columns:1fr}
+    .svc-col{padding:28px 20px}
+    .svc-name{white-space:normal}
+    .two{grid-template-columns:1fr}
+    .panel{padding:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
   }
 </style>
 </head>
 <body>
 
-<header>
+<!-- ===== Definições SVG reutilizáveis (logo metálica) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF1B8"/>
+      <stop offset=".22" stop-color="#F3D57A"/>
+      <stop offset=".48" stop-color="#D4AF37"/>
+      <stop offset=".52" stop-color="#9C7A22"/>
+      <stop offset=".78" stop-color="#E6C35C"/>
+      <stop offset="1" stop-color="#7A5A14"/>
+    </linearGradient>
+    <linearGradient id="g-gold-h" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8C6A1C"/>
+      <stop offset=".35" stop-color="#F3D57A"/>
+      <stop offset=".5" stop-color="#FFF6D0"/>
+      <stop offset=".65" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#6B4E10"/>
+    </linearGradient>
+    <linearGradient id="g-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAFAFA"/>
+      <stop offset=".45" stop-color="#C9C9CF"/>
+      <stop offset=".5" stop-color="#6E6E76"/>
+      <stop offset=".8" stop-color="#D8D8DE"/>
+      <stop offset="1" stop-color="#8A8A92"/>
+    </linearGradient>
+    <radialGradient id="g-face" cx=".5" cy=".38" r=".7">
+      <stop offset="0" stop-color="#26262B"/>
+      <stop offset=".7" stop-color="#121215"/>
+      <stop offset="1" stop-color="#08080A"/>
+    </radialGradient>
+    <linearGradient id="g-shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="f-emboss" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.2" flood-color="#000" flood-opacity=".75"/>
+      <feDropShadow dx="0" dy="-.6" stdDeviation=".3" flood-color="#FFF3C4" flood-opacity=".35"/>
+    </filter>
+    <filter id="f-badge" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".7"/>
+    </filter>
+    <filter id="f-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <path id="arc-top" d="M 62 200 A 138 138 0 0 1 338 200"/>
+    <path id="arc-bot" d="M 70 200 A 130 130 0 0 0 330 200"/>
+    <clipPath id="clip-badge"><circle cx="200" cy="200" r="186"/></clipPath>
+
+    <symbol id="logo" viewBox="0 0 400 400">
+      <g filter="url(#f-badge)">
+        <!-- aro externo metálico -->
+        <circle cx="200" cy="200" r="190" fill="url(#g-gold)"/>
+        <circle cx="200" cy="200" r="182" fill="url(#g-gold-h)"/>
+        <circle cx="200" cy="200" r="174" fill="#0C0C0E"/>
+        <circle cx="200" cy="200" r="170" fill="url(#g-face)"/>
+        <!-- serrilhado interno -->
+        <circle cx="200" cy="200" r="160" fill="none" stroke="url(#g-gold)" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="154" fill="none" stroke="#D4AF37" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 5"/>
+        <circle cx="200" cy="200" r="112" fill="none" stroke="url(#g-gold)" stroke-width="1.2" stroke-opacity=".8"/>
+        <!-- textura -->
+        <circle cx="200" cy="200" r="170" fill="#888" filter="url(#f-grain)"/>
+      </g>
+      <!-- textos curvos -->
+      <g font-family="Cinzel, Georgia, serif" font-weight="700" fill="url(#g-gold)" filter="url(#f-emboss)">
+        <text font-size="25" letter-spacing="9"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">BARBEARIA</textPath></text>
+        <text font-size="16" letter-spacing="5"><textPath href="#arc-bot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">SANTA MARIA · CE</textPath></text>
+      </g>
+      <!-- estrelas laterais -->
+      <g fill="url(#g-gold)" filter="url(#f-emboss)">
+        <path d="M58 200l5-3 2-6 2 6 5 3-5 3-2 6-2-6z"/>
+        <path d="M328 200l5-3 2-6 2 6 5 3-5 3-2 6-2-6z"/>
+      </g>
+      <!-- tesoura cruzada com navalha (cromado) -->
+      <g filter="url(#f-emboss)" transform="translate(200 140)">
+        <g fill="url(#g-chrome)" stroke="#2A2A2E" stroke-width=".8">
+          <path d="M-46 22 L18 -24 L22 -19 L-40 28 Z"/>
+          <path d="M46 22 L-18 -24 L-22 -19 L40 28 Z"/>
+        </g>
+        <g fill="none" stroke="url(#g-gold)" stroke-width="4">
+          <circle cx="-50" cy="27" r="8"/><circle cx="50" cy="27" r="8"/>
+        </g>
+        <circle r="3.2" fill="url(#g-gold)"/>
+      </g>
+      <!-- nome -->
+      <g font-family="Cinzel, Georgia, serif" text-anchor="middle" filter="url(#f-emboss)">
+        <text x="200" y="222" font-size="58" font-weight="900" letter-spacing="4" fill="url(#g-gold)">LELE</text>
+        <text x="200" y="256" font-size="21" font-weight="700" letter-spacing="7" fill="url(#g-chrome)">DOS CORTES</text>
+      </g>
+      <!-- faixa EST 2018 -->
+      <g filter="url(#f-emboss)">
+        <line x1="128" y1="276" x2="272" y2="276" stroke="url(#g-gold)" stroke-width="1.2"/>
+        <text x="200" y="300" font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="6" text-anchor="middle" fill="url(#g-gold)">EST. 2018</text>
+      </g>
+      <!-- brilho que passa -->
+      <g clip-path="url(#clip-badge)" style="mix-blend-mode:screen">
+        <rect class="shine" x="-60" y="-40" width="90" height="480" fill="url(#g-shine)" transform="rotate(20 200 200)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===== Header ===== -->
+<header id="topo">
   <div class="wrap nav">
-    <a href="#" class="brand"><img src="logo.png" alt=""><span class="name">Lele <span>dos Cortes</span></span></a>
-    <ul>
-      <li><a href="#valores">Valores</a></li>
-      <li><a href="#agendar">Agendamento</a></li>
-      <li><a href="#contato">Horário e endereço</a></li>
+    <a href="#inicio" class="brand" aria-label="Lele dos Cortes – início">
+      <svg viewBox="0 0 400 400"><use href="#logo"/></svg>
+      <span class="gold-text">LELE DOS CORTES</span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#estrutura">Estrutura</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li class="m-cta"><a class="btn" href="#agendar">Agendar horário</a></li>
     </ul>
-    <a class="btn" href="#agendar">Agendar</a>
+    <div class="nav-cta">
+      <a class="btn sm" href="#agendar">Agendar</a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><span></span></button>
+    </div>
   </div>
 </header>
 
-<section class="hero">
+<!-- ===== Hero ===== -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <svg class="hero-logo" viewBox="0 0 400 400" role="img" aria-label="Emblema da Barbearia Lele dos Cortes"><use href="#logo"/></svg>
+    <h1 class="fade-up d1"><span class="gold-text">Vem ficar na régua</span></h1>
+    <p class="fade-up d2">Degradê, barba na navalha e química com quem entende de estilo. Desde 2018 em Santa Maria.</p>
+    <div class="actions fade-up d3">
+      <a class="btn" href="#agendar">Agendar horário</a>
+      <a class="btn ghost" href="#servicos">Ver serviços</a>
+    </div>
+  </div>
+  <a href="#servicos" class="scroll-hint" aria-label="Rolar para os serviços"><span class="mouse"></span>Role</a>
+</section>
+
+<!-- ===== Serviços ===== -->
+<section id="servicos">
   <div class="wrap">
-    <div>
-      <p class="eyebrow">Barbearia · Desde 2018</p>
-      <h1>Agende seu horário e vem ficar na <em>régua</em>.</h1>
-      <p class="lead">Degradê, corte social, barba, luzes, platinado e muito mais com o barbeiro Lele. Chame no WhatsApp e garanta o seu horário.</p>
-      <div class="actions">
-        <a class="btn" href="#agendar">Agendar meu horário</a>
-        <a class="btn ghost" href="#valores">Ver tabela de valores</a>
+    <div class="sec-head reveal">
+      <span class="eyebrow">Tabela de valores</span>
+      <h2>Serviços</h2>
+      <p>Preços fixos, sem surpresa. O tempo é uma estimativa e pode variar de cliente para cliente.</p>
+    </div>
+    <div class="services">
+      <div class="svc-col reveal">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg>
+          Cortes &amp; Estilo
+        </h3>
+        <div class="svc"><div class="svc-row"><span class="svc-name">Degradê navalhado</span><span class="svc-dots"></span><span class="svc-price">R$ 30</span></div><div class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 min</div></div>
+        <div class="svc"><div class="svc-row"><span class="svc-name">Degradê normal</span><span class="svc-dots"></span><span class="svc-price">R$ 25</span></div><div class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>40 min</div></div>
+        <div class="svc"><div class="svc-row"><span class="svc-name">Corte social</span><span class="svc-dots"></span><span class="svc-price">R$ 20</span></div><div class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 min</div></div>
+        <div class="svc"><div class="svc-row"><span class="svc-name">Corte só máquina</span><span class="svc-dots"></span><span class="svc-price">R$ 15</span></div><div class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20 min</div></div>
+        <div class="svc"><div class="svc-row"><span class="svc-name">Corte só tesoura</span><span class="svc-dots"></span><span class="svc-price">R$ 25</span></div><div class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>40 min</div></div>
+        <div class="svc-sub">Química</div>
+        <div class="svc"><div class="svc-row"><span class="svc-name">Luzes</span><span class="svc-dots"></span><span class="svc-price">R$ 30</span></div><div class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1h30</div></div>
+        <div class="svc"><div class="svc-row"><span class="svc-name">Reflexo</span><span class="svc-dots"></span><span class="svc-price">R$ 40</span></div><div class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1h30</div></div>
+        <div class="svc"><div class="svc-row"><span class="svc-name">Platinado</span><span class="svc-dots"></span><span class="svc-price">R$ 70</span></div><div class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2h30</div></div>
       </div>
-      <div class="facts">
-        <div><b>Desde 2018</b>cuidando do seu visual</div>
-        <div><b>8h às 19h</b>horário de atendimento</div>
-        <div><b>Santa Maria</b>Rua Honorato Silva, 474</div>
+      <div class="svc-col reveal">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h11l6-6-2-2-9 8"/><path d="M3 14v3h4"/></svg>
+          Barba &amp; Cuidados
+        </h3>
+        <div class="svc"><div class="svc-row"><span class="svc-name">Barba</span><span class="svc-dots"></span><span class="svc-price">R$ 20</span></div><div class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 min</div></div>
+        <div class="svc"><div class="svc-row"><span class="svc-name">Sobrancelha</span><span class="svc-dots"></span><span class="svc-price">R$ 10</span></div><div class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10 min</div></div>
+        <div class="svc"><div class="svc-row"><span class="svc-name">Limpeza facial</span><span class="svc-dots"></span><span class="svc-price">R$ 35</span></div><div class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 min</div></div>
+        <div class="svc-sub">Tratamentos</div>
+        <div class="svc"><div class="svc-row"><span class="svc-name">Inteligente</span><span class="svc-dots"></span><span class="svc-price">R$ 70</span></div><div class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1h30</div></div>
+        <div class="svc"><div class="svc-row"><span class="svc-name">Botox</span><span class="svc-dots"></span><span class="svc-price">R$ 50</span></div><div class="svc-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1h</div></div>
       </div>
     </div>
-    <img class="hero-logo" src="logo.png" alt="Logo da Barbearia Lele dos Cortes">
+    <p class="svc-note reveal">Combine serviços na hora de agendar, como corte + barba ou corte + sobrancelha.</p>
   </div>
 </section>
 
-<section id="valores">
+<!-- ===== Estrutura ===== -->
+<section id="estrutura" class="alt">
   <div class="wrap">
-    <p class="eyebrow">Tabela de valores</p>
-    <h2>Serviços e preços</h2>
-    <div class="groups">
-      <div class="group">
-        <h3>Cortes</h3>
-        <div class="row"><span>Degradê navalhado</span><b>R$ 30</b></div>
-        <div class="row"><span>Degradê normal</span><b>R$ 25</b></div>
-        <div class="row"><span>Corte social</span><b>R$ 20</b></div>
-        <div class="row"><span>Corte só máquina</span><b>R$ 15</b></div>
-        <div class="row"><span>Corte só tesoura</span><b>R$ 25</b></div>
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nossa estrutura</span>
+      <h2>Diferenciais</h2>
+      <p>Tudo pensado para você sentar, relaxar e sair na régua.</p>
+    </div>
+    <div class="cards3">
+      <div class="feature reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9"/><path d="M9 3l3 2 3-2M9 21l3-2 3 2M3 9l2 3-2 3M21 9l-2 3 2 3"/></svg></div>
+        <h3>Ambiente climatizado</h3>
+        <p>Espaço fresco e confortável para você esperar e ser atendido sem calor.</p>
       </div>
-      <div class="group">
-        <h3>Barba e rosto</h3>
-        <div class="row"><span>Barba</span><b>R$ 20</b></div>
-        <div class="row"><span>Sobrancelha</span><b>R$ 10</b></div>
-        <div class="row"><span>Limpeza facial</span><b>R$ 35</b></div>
+      <div class="feature reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h11l6-6-2-2-9 8"/><path d="M3 14v3h4"/><path d="M8 4c0 1 1 1 1 2s-1 1-1 2M12 3c0 1 1 1 1 2s-1 1-1 2"/></svg></div>
+        <h3>Toalha quente e navalha</h3>
+        <p>Barba feita no capricho, com toalha quente e acabamento na navalha.</p>
       </div>
-      <div class="group">
-        <h3>Química e tratamento</h3>
-        <div class="row"><span>Luzes</span><b>R$ 30</b></div>
-        <div class="row"><span>Reflexo</span><b>R$ 40</b></div>
-        <div class="row"><span>Platinado</span><b>R$ 70</b></div>
-        <div class="row"><span>Inteligente</span><b>R$ 70</b></div>
-        <div class="row"><span>Botox</span><b>R$ 50</b></div>
+      <div class="feature reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></div>
+        <h3>Hora marcada</h3>
+        <p>Agende online, escolha o seu horário e seja atendido sem fila.</p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ===== Equipe ===== -->
+<section id="equipe">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Equipe</span>
+      <h2>Nossos barbeiros</h2>
+      <p>Escolha quem vai cuidar do seu visual.</p>
+    </div>
+    <div class="team">
+      <div class="barber reveal">
+        <div class="avatar">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <defs><clipPath id="av-c"><circle cx="80" cy="80" r="74"/></clipPath></defs>
+            <circle cx="80" cy="80" r="78" fill="url(#g-gold)"/>
+            <circle cx="80" cy="80" r="74" fill="#18181C"/>
+            <g clip-path="url(#av-c)">
+              <path d="M22 160c4-34 28-50 58-50s54 16 58 50z" fill="#26262C"/>
+              <path d="M60 104h40v14c0 8-40 8-40 0z" fill="#3A3A42"/>
+              <ellipse cx="80" cy="74" rx="27" ry="31" fill="#4A4A54"/>
+              <path d="M53 66c0-20 12-31 27-31s27 11 27 31c-6-6-14-8-27-8s-21 2-27 8z" fill="#111114"/>
+              <path d="M56 84c2 16 12 24 24 24s22-8 24-24c-4 6-10 8-24 8s-20-2-24-8z" fill="#111114"/>
+            </g>
+          </svg>
+        </div>
+        <div class="info">
+          <h3>Lele</h3>
+          <div class="role">Barbeiro · Fundador</div>
+          <p>Especialista em degradê navalhado, barba e química (luzes, reflexo e platinado).</p>
+          <a class="btn sm" href="#agendar" data-barbeiro="Lele">Agendar com Lele</a>
+          <div><a class="ig" href="https://instagram.com/leledoscortesof" target="_blank" rel="noopener">@leledoscortesof</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Agendamento ===== -->
 <section id="agendar" class="alt">
   <div class="wrap book">
-    <div>
-      <p class="eyebrow">Agendamento</p>
-      <h2>Marque seu horário</h2>
-      <p class="lead">Escolha o serviço, o dia e a hora. Seu pedido vai direto para o WhatsApp do Lele, que confirma o horário com você.</p>
+    <div class="reveal">
+      <div class="sec-head">
+        <span class="eyebrow">Agendamento</span>
+        <h2>Marque seu horário</h2>
+        <p>Escolha o serviço, o dia e a hora. Seu horário fica reservado na hora e o Lele confirma pelo WhatsApp.</p>
+      </div>
       <ol class="steps">
-        <li>Preencha seu nome, o serviço e o horário desejado.</li>
-        <li>Toque em “Enviar agendamento”. O WhatsApp abre com a mensagem pronta.</li>
-        <li>Envie a mensagem e aguarde a confirmação.</li>
+        <li>Preencha seu nome, WhatsApp, serviço e horário.</li>
+        <li>Toque em “Agendar horário”. O horário fica reservado só para você.</li>
+        <li>Envie a mensagem pronta no WhatsApp e aguarde a confirmação.</li>
       </ol>
     </div>
-    <form class="card" id="form-agenda" novalidate>
-      <div class="field">
-        <label for="f-nome">Seu nome</label>
-        <input id="f-nome" name="nome" autocomplete="name" placeholder="Ex.: João Silva" maxlength="80" required>
-      </div>
-      <div class="field">
-        <label for="f-tel">Seu WhatsApp</label>
-        <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(85) 99999-9999" maxlength="20" required>
-      </div>
-      <div class="field">
-        <label for="f-servico">Serviço</label>
-        <select id="f-servico" name="servico" required>
-          <option value="">Selecione o serviço</option>
-          <optgroup label="Cortes">
-            <option data-p="30">Degradê navalhado</option>
-            <option data-p="25">Degradê normal</option>
-            <option data-p="20">Corte social</option>
-            <option data-p="15">Corte só máquina</option>
-            <option data-p="25">Corte só tesoura</option>
-          </optgroup>
-          <optgroup label="Barba e rosto">
+    <div class="reveal">
+      <form class="panel" id="form-agenda" novalidate>
+        <div class="two">
+          <div class="field">
+            <label for="f-nome">Seu nome</label>
+            <input id="f-nome" name="nome" autocomplete="name" placeholder="Ex.: João Silva" maxlength="80" required>
+          </div>
+          <div class="field">
+            <label for="f-tel">Seu WhatsApp</label>
+            <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(85) 99999-9999" maxlength="20" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-servico">Serviço</label>
+          <select id="f-servico" name="servico" required>
+            <option value="">Selecione o serviço</option>
+            <optgroup label="Cortes &amp; Estilo">
+              <option data-p="30">Degradê navalhado</option>
+              <option data-p="25">Degradê normal</option>
+              <option data-p="20">Corte social</option>
+              <option data-p="15">Corte só máquina</option>
+              <option data-p="25">Corte só tesoura</option>
+            </optgroup>
+            <optgroup label="Química">
+              <option data-p="30">Luzes</option>
+              <option data-p="40">Reflexo</option>
+              <option data-p="70">Platinado</option>
+            </optgroup>
+            <optgroup label="Barba &amp; Cuidados">
+              <option data-p="20">Barba</option>
+              <option data-p="10">Sobrancelha</option>
+              <option data-p="35">Limpeza facial</option>
+              <option data-p="70">Inteligente</option>
+              <option data-p="50">Botox</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-extra">Adicionar outro serviço (opcional)</label>
+          <select id="f-extra" name="extra">
+            <option value="">Nenhum</option>
             <option data-p="20">Barba</option>
             <option data-p="10">Sobrancelha</option>
             <option data-p="35">Limpeza facial</option>
-          </optgroup>
-          <optgroup label="Química e tratamento">
-            <option data-p="30">Luzes</option>
-            <option data-p="40">Reflexo</option>
-            <option data-p="70">Platinado</option>
-            <option data-p="70">Inteligente</option>
-            <option data-p="50">Botox</option>
-          </optgroup>
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-extra">Adicionar outro serviço (opcional)</label>
-        <select id="f-extra" name="extra">
-          <option value="">Nenhum</option>
-          <option data-p="20">Barba</option>
-          <option data-p="10">Sobrancelha</option>
-          <option data-p="35">Limpeza facial</option>
-        </select>
-      </div>
-      <div class="two">
-        <div class="field">
-          <label for="f-data">Dia</label>
-          <input id="f-data" name="data" type="date" required>
+          </select>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="f-data">Dia</label>
+            <input id="f-data" name="data" type="date" required>
+          </div>
+          <div class="field">
+            <label for="f-hora">Horário</label>
+            <select id="f-hora" name="hora" required><option value="">Escolha</option></select>
+          </div>
         </div>
         <div class="field">
-          <label for="f-hora">Horário</label>
-          <select id="f-hora" name="hora" required><option value="">Escolha</option></select>
+          <label for="f-obs">Observação (opcional)</label>
+          <textarea id="f-obs" name="obs" placeholder="Ex.: quero o degradê bem baixo" maxlength="300"></textarea>
         </div>
+        <div class="total"><span>Valor estimado</span><b id="f-total">R$ 0</b></div>
+        <button class="btn" type="submit" id="f-enviar">Agendar horário</button>
+        <p class="note">Depois de agendar, envie a mensagem no WhatsApp para o Lele confirmar.</p>
+      </form>
+      <div class="panel" id="agenda-ok" hidden>
+        <h3>Horário reservado! ✂️</h3>
+        <p id="agenda-resumo" style="color:var(--muted)"></p>
+        <a class="btn" id="agenda-wa" href="#" target="_blank" rel="noopener">Enviar confirmação no WhatsApp</a>
+        <button class="btn ghost" type="button" id="agenda-novo">Fazer outro agendamento</button>
       </div>
-      <div class="field">
-        <label for="f-obs">Observação (opcional)</label>
-        <textarea id="f-obs" name="obs" placeholder="Ex.: quero o degradê bem baixo" maxlength="300"></textarea>
-      </div>
-      <div class="total"><span>Valor estimado</span><b id="f-total">R$ 0</b></div>
-      <button class="btn" type="submit" id="f-enviar">Agendar horário</button>
-      <p class="note">Depois de agendar, envie a mensagem no WhatsApp para o Lele confirmar.</p>
-    </form>
-    <div class="card" id="agenda-ok" hidden style="text-align:center;display:grid;gap:14px">
-      <h3 style="color:var(--gold)">Horário reservado! ✂️</h3>
-      <p id="agenda-resumo" style="color:var(--muted)"></p>
-      <a class="btn" id="agenda-wa" href="#" target="_blank" rel="noopener" style="justify-content:center">Enviar confirmação no WhatsApp</a>
-      <button class="btn ghost" type="button" id="agenda-novo" style="justify-content:center;cursor:pointer">Fazer outro agendamento</button>
     </div>
   </div>
 </section>
 
-<section id="contato">
+<!-- ===== Localização e rodapé ===== -->
+<footer id="contato">
   <div class="wrap">
-    <p class="eyebrow">Visite a gente</p>
-    <h2>Horário e endereço</h2>
-    <div class="info">
-      <div class="card">
-        <h3>Atendimento</h3>
-        <p class="big">8h às 19h</p>
-        <p style="margin-top:14px">WhatsApp</p>
-        <p class="big">(85) 98827-4057</p>
-        <div class="links">
-          <a class="btn js-wa" href="#">Chamar no WhatsApp</a>
-        </div>
+    <div class="sec-head reveal" style="margin-bottom:48px">
+      <span class="eyebrow">Contato</span>
+      <h2>Visite a gente</h2>
+    </div>
+    <div class="foot">
+      <div class="fcol reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Endereço</h3>
+        <p>Rua Honorato Silva, 474<br>Santa Maria</p>
+        <iframe class="map" loading="lazy" title="Mapa da Barbearia Lele dos Cortes" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Rua+Honorato+Silva,+474,+Santa+Maria,+CE&output=embed"></iframe>
+        <p style="margin-top:12px"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+Honorato+Silva,+474,+Santa+Maria,+CE">Como chegar</a></p>
       </div>
-      <div class="card">
-        <h3>Endereço</h3>
-        <p class="big">Rua Honorato Silva, 474</p>
-        <p>Santa Maria</p>
-        <div class="links">
-          <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+Honorato+Silva,+474,+Santa+Maria,+CE">Como chegar</a>
-          <a class="btn ghost" target="_blank" rel="noopener" href="https://instagram.com/leledoscortesof">@leledoscortesof</a>
-        </div>
+      <div class="fcol reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horário</h3>
+        <ul class="hours">
+          <li><span>Atendimento</span><b>8h às 19h</b></li>
+          <li><span>Último horário</span><b>18h30</b></li>
+          <li><span>Agendamento online</span><b>24 horas</b></li>
+        </ul>
       </div>
-      <iframe class="map" loading="lazy" title="Mapa da barbearia"
-        src="https://www.google.com/maps?q=Rua+Honorato+Silva,+474,+Santa+Maria,+CE&output=embed"></iframe>
+      <div class="fcol reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H8l-4 4z"/></svg>Contato e redes</h3>
+        <ul class="contact">
+          <li><a class="js-wa" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>(85) 98827-4057</a></li>
+          <li><a href="https://instagram.com/leledoscortesof" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@leledoscortesof</a></li>
+          <li><a href="#agendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar online</a></li>
+        </ul>
+        <p style="margin-top:22px;font-style:italic">“Pois nada é impossível para Deus”</p>
+      </div>
     </div>
   </div>
-</section>
-
-<section class="cta">
-  <div class="wrap">
-    <h2>Bora ficar na régua?</h2>
-    <p class="lead">Mande uma mensagem e garanta seu horário com o Lele.</p>
-    <a class="btn" href="#agendar">Agendar agora</a>
-    <p class="verse">“Pois nada é impossível para Deus”</p>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© <span id="ano"></span> Barbearia Lele dos Cortes</span>
-    <span>Rua Honorato Silva, 474 – Santa Maria · (85) 98827-4057 · <a href="painel.html" style="text-decoration:underline">Área do barbeiro</a></span>
+  <div class="copy">
+    <div class="wrap">
+      <span>© <span id="ano"></span> Barbearia Lele dos Cortes · Desde 2018</span>
+      <a href="painel.html">Área do barbeiro</a>
+    </div>
   </div>
 </footer>
 
@@ -307,6 +599,30 @@
   var link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAGEM);
   document.querySelectorAll(".js-wa").forEach(function(a){ a.href = link; a.target = "_blank"; a.rel = "noopener"; });
   document.getElementById("ano").textContent = new Date().getFullYear();
+
+  // ===== Header: fundo ao rolar + menu hambúrguer =====
+  (function(){
+    var header = document.getElementById("topo"), menu = document.getElementById("menu"), burger = document.getElementById("burger");
+    function onScroll(){ header.classList.toggle("solid", window.scrollY > 40); }
+    window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+    function fechar(){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); burger.setAttribute("aria-label","Abrir menu"); }
+    burger.addEventListener("click", function(){
+      var aberto = menu.classList.toggle("open");
+      burger.setAttribute("aria-expanded", aberto); burger.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+    });
+    menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", fechar); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") fechar(); });
+  })();
+
+  // ===== Revelar seções ao rolar =====
+  (function(){
+    var els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)){ els.forEach(function(el){ el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+    els.forEach(function(el){ io.observe(el); });
+  })();
 
   // ===== Agendamento =====
   (function(){
