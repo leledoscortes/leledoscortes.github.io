@@ -1,0 +1,18 @@
+{
+  "name": "Agenda Lele dos Cortes",
+  "short_name": "Agenda Lele",
+  "description": "Painel de agendamentos da Barbearia Lele dos Cortes.",
+  "id": "./painel.html",
+  "start_url": "./painel.html",
+  "scope": "./painel.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

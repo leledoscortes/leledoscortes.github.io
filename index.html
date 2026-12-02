@@ -2,14 +2,20 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Barbearia Lele dos Cortes</title>
 <meta name="description" content="Barbearia Lele dos Cortes – Rua Honorato Silva, 474, Santa Maria. Das 8h às 19h. Agende online ou pelo WhatsApp (85) 98827-4057.">
 <meta name="theme-color" content="#0B0B0D">
 <meta property="og:title" content="Barbearia Lele dos Cortes">
 <meta property="og:description" content="Agende seu horário e vem ficar na régua. (85) 98827-4057">
 <meta property="og:image" content="logo.png">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lele dos Cortes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -200,10 +206,45 @@
   @media (max-height:720px){ .scroll-hint{display:none} }
   @media (max-width:600px){
     .cards3,.foot{grid-template-columns:1fr}
-    .svc-col{padding:28px 20px}
+    .svc-col{padding:26px 18px}
     .svc-name{white-space:normal}
     .two{grid-template-columns:1fr}
-    .panel{padding:22px}
+    .panel{padding:20px}
+    section{padding:64px 0}
+    .sec-head{margin-bottom:36px}
+    .wrap{padding:0 16px}
+    /* abertura: logo menor e botões largos para caber tudo na primeira tela */
+    .hero{padding:calc(var(--header) + 12px) 16px 40px}
+    .hero-logo{width:min(250px,64vw)}
+    .hero h1{margin:22px 0 10px}
+    .hero .actions{flex-direction:column;align-items:stretch;margin-top:26px}
+    .hero .actions .btn{padding:16px}
+    /* cards mais compactos */
+    .feature{padding:26px 22px;display:grid;grid-template-columns:56px 1fr;gap:4px 16px;text-align:left;align-items:center}
+    .feature .ico{width:56px;height:56px;margin:0;grid-row:span 2}
+    .feature .ico svg{width:24px;height:24px}
+    .feature h3{margin:0}
+    .barber{width:100%}
+    .avatar{height:200px}
+    .foot{gap:36px}
+    .copy{margin-top:48px;padding-bottom:calc(24px + 72px + env(safe-area-inset-bottom))}
+    /* campos com 16px para o iPhone não dar zoom */
+    input,select,textarea{font-size:16px;padding:14px}
+    form .btn,#agenda-ok .btn{padding:16px;font-size:1rem}
+  }
+
+  /* ===== Barra fixa de agendamento no celular ===== */
+  .mbar{display:none}
+  @media (max-width:860px){
+    .wa{display:none}
+    .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:45;
+      padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(11,11,13,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);
+      transform:translateY(110%);transition:transform .3s ease}
+    .mbar.show{transform:none}
+    .mbar .btn{flex:1;padding:15px}
+    .mbar .wa-sq{width:52px;flex:none;border-radius:14px;display:grid;place-items:center;background:#1F8F4E}
+    .mbar .wa-sq svg{width:26px;height:26px;fill:#fff}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -591,8 +632,14 @@
 </footer>
 
 <a class="wa js-wa" href="#" aria-label="Chamar no WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.3-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2 0 12 0 5.5 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
+  <svg viewBox="0 0 24 24"><path id="ico-wa" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.3-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2 0 12 0 5.5 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
 </a>
+
+<!-- barra fixa no celular -->
+<div class="mbar" id="mbar">
+  <a class="btn" href="#agendar">Agendar horário</a>
+  <a class="wa-sq js-wa" href="#" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" id="mbar-ico"></svg></a>
+</div>
 
 <script>
   var WHATSAPP = "5585988274057";
@@ -600,11 +647,22 @@
   var link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAGEM);
   document.querySelectorAll(".js-wa").forEach(function(a){ a.href = link; a.target = "_blank"; a.rel = "noopener"; });
   document.getElementById("ano").textContent = new Date().getFullYear();
+  document.getElementById("mbar-ico").innerHTML = document.getElementById("ico-wa").outerHTML.replace('id="ico-wa"', '');
+
+  // app no celular (instalar na tela inicial)
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
 
   // ===== Header: fundo ao rolar + menu hambúrguer =====
   (function(){
     var header = document.getElementById("topo"), menu = document.getElementById("menu"), burger = document.getElementById("burger");
-    function onScroll(){ header.classList.toggle("solid", window.scrollY > 40); }
+    var mbar = document.getElementById("mbar"), agendar = document.getElementById("agendar");
+    function onScroll(){
+      header.classList.toggle("solid", window.scrollY > 40);
+      // barra do celular: aparece depois da abertura e some quando o formulário está na tela
+      var r = agendar.getBoundingClientRect();
+      var noForm = r.top < innerHeight * .8 && r.bottom > innerHeight * .2;
+      mbar.classList.toggle("show", window.scrollY > innerHeight * .6 && !noForm);
+    }
     window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
     function fechar(){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); burger.setAttribute("aria-label","Abrir menu"); }
     burger.addEventListener("click", function(){
