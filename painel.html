@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel Lele dos Cortes</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0a09;--bg2:#141210;--card:#1a1714;--line:#2c2620;--text:#f4efe8;--muted:#b0a596;--gold:#e8952f;--gold2:#f4ad52;
+    --ok:#3fb27f;--blue:#5b9cf0;--red:#e05656}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px}
+  header{border-bottom:1px solid var(--line);background:var(--bg2);position:sticky;top:0;z-index:5}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Playfair Display",serif;font-weight:900}
+  .brand img{width:38px;height:38px}
+  .brand span{color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--gold);color:#1a1006;font:inherit;font-weight:700;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;transition:.15s}
+  .btn:hover{background:var(--gold2)}
+  .btn:disabled{opacity:.6;cursor:default}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:600}
+  .btn.ghost:hover{border-color:var(--gold)}
+  .btn.sm{padding:7px 13px;font-size:.85rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  input,select{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color-scheme:dark}
+  input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+  label{font-size:.85rem;font-weight:600;color:var(--muted);display:grid;gap:6px}
+  .muted{color:var(--muted)}
+  .msg{padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.9rem}
+  .msg.err{border-color:var(--red);color:#ffb4b4}
+
+  #login{max-width:400px;margin:60px auto;display:grid;gap:16px}
+  #login img{width:110px;margin:0 auto}
+  #login h1{text-align:center;font-size:1.8rem}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .tabs button{font:inherit;font-weight:600;color:var(--muted);background:none;border:0;padding:8px;border-radius:999px;cursor:pointer}
+  .tabs button.on{background:var(--gold);color:#1a1006}
+
+  main{padding:24px 0 60px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+  .chip{font:inherit;font-size:.88rem;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px;cursor:pointer}
+  .chip.on{color:#1a1006;background:var(--gold);border-color:var(--gold)}
+  .filters input[type=date]{width:auto;padding:7px 12px;border-radius:999px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font-size:1.5rem;font-family:"Playfair Display",serif}
+  .stat span{font-size:.8rem;color:var(--muted)}
+  .day{margin:26px 0 10px;font-size:1.15rem;color:var(--gold);text-transform:capitalize}
+  .item{display:grid;grid-template-columns:72px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:16px;margin-bottom:10px}
+  .item.confirmado{border-left-color:var(--blue)}
+  .item.concluido{border-left-color:var(--ok);opacity:.8}
+  .item.cancelado{border-left-color:var(--red);opacity:.55}
+  .item .h{font-family:"Playfair Display",serif;font-size:1.5rem;font-weight:900}
+  .item .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+  .item .nome{font-weight:700;font-size:1.05rem}
+  .item .serv{color:var(--text);margin-top:2px}
+  .item .serv b{color:var(--gold2)}
+  .item .obs{font-size:.88rem;color:var(--muted);margin-top:6px;font-style:italic}
+  .item .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .badge{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+  .badge.pendente{color:var(--gold2);border-color:var(--gold)}
+  .badge.confirmado{color:var(--blue);border-color:var(--blue)}
+  .badge.concluido{color:var(--ok);border-color:var(--ok)}
+  .badge.cancelado{color:var(--red);border-color:var(--red)}
+  .empty{text-align:center;padding:50px 20px;color:var(--muted)}
+  @media (max-width:520px){.item{grid-template-columns:1fr;gap:6px}.brand .name{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="logo.png" alt=""><span class="name">Lele <span>dos Cortes</span> · Painel</span></a>
+    <div id="user-box" hidden style="display:flex;gap:8px;align-items:center">
+      <button class="btn ghost sm" id="btn-atualizar" title="Atualizar">↻ Atualizar</button>
+      <button class="btn ghost sm" id="btn-sair">Sair</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- LOGIN -->
+  <form id="login" class="card" hidden>
+    <img src="logo.png" alt="Logo Lele dos Cortes">
+    <h1>Painel de agendamentos</h1>
+    <div class="tabs"><button type="button" class="on" data-m="entrar">Entrar</button><button type="button" data-m="criar">Criar acesso</button></div>
+    <label>E-mail<input type="email" id="l-email" autocomplete="email" required></label>
+    <label>Senha<input type="password" id="l-senha" autocomplete="current-password" minlength="6" required></label>
+    <button class="btn" type="submit" id="l-btn">Entrar</button>
+    <div class="msg" id="l-msg" hidden></div>
+  </form>
+
+  <!-- SEM PERMISSÃO -->
+  <div id="sem-acesso" class="card" hidden style="max-width:480px;margin:60px auto;text-align:center;display:grid;gap:12px">
+    <h2>Acesso aguardando liberação</h2>
+    <p class="muted">Sua conta <b id="sa-email"></b> foi criada, mas ainda não tem permissão para ver os agendamentos. Peça a liberação e depois toque em “Tentar de novo”.</p>
+    <button class="btn" id="btn-tentar">Tentar de novo</button>
+  </div>
+
+  <!-- PAINEL -->
+  <main id="painel" hidden>
+    <div class="filters">
+      <button class="chip on" data-f="hoje">Hoje</button>
+      <button class="chip" data-f="amanha">Amanhã</button>
+      <button class="chip" data-f="proximos">Próximos</button>
+      <button class="chip" data-f="passados">Passados</button>
+      <input type="date" id="f-dia" aria-label="Escolher dia">
+      <select id="f-status" style="width:auto;padding:7px 12px;border-radius:999px" aria-label="Filtrar status">
+        <option value="">Todos os status</option>
+        <option value="pendente">Pendentes</option>
+        <option value="confirmado">Confirmados</option>
+        <option value="concluido">Concluídos</option>
+        <option value="cancelado">Cancelados</option>
+      </select>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="s-total">0</b><span>agendamentos</span></div>
+      <div class="stat"><b id="s-pend">0</b><span>aguardando confirmação</span></div>
+      <div class="stat"><b id="s-valor">R$ 0</b><span>previsto (sem cancelados)</span></div>
+    </div>
+    <div class="msg err" id="p-erro" hidden></div>
+    <div id="lista"></div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  var sb = supabase.createClient("https://aqhorlgqnzibylrzravy.supabase.co", "sb_publishable_yiPvcmPlgjsMcE6fSx1Umg_jWl197B_");
+  var $ = function(id){ return document.getElementById(id); };
+  var modo = "entrar", filtro = "hoje", timer = null;
+
+  function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function show(id){ ["login","sem-acesso","painel"].forEach(function(x){ $(x).hidden = x !== id; }); $("user-box").hidden = id === "login"; }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function lmsg(t, err){ var m = $("l-msg"); m.hidden = !t; m.textContent = t || ""; m.className = "msg" + (err ? " err" : ""); }
+
+  // ---- Login / criar acesso
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){
+      modo = b.dataset.m;
+      document.querySelectorAll(".tabs button").forEach(function(x){ x.classList.toggle("on", x === b); });
+      $("l-btn").textContent = modo === "entrar" ? "Entrar" : "Criar acesso";
+      $("l-senha").autocomplete = modo === "entrar" ? "current-password" : "new-password";
+      lmsg("");
+    });
+  });
+  $("login").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var email = $("l-email").value.trim(), senha = $("l-senha").value;
+    $("l-btn").disabled = true; lmsg("");
+    try {
+      if (modo === "criar"){
+        var r = await sb.auth.signUp({ email: email, password: senha, options: { emailRedirectTo: location.href.split("#")[0] } });
+        if (r.error) throw r.error;
+        if (!r.data.session){ lmsg("Acesso criado! Se chegar um e-mail de confirmação, confirme. Depois peça a liberação e entre aqui com seu e-mail e senha."); return; }
+      } else {
+        var r2 = await sb.auth.signInWithPassword({ email: email, password: senha });
+        if (r2.error) throw r2.error;
+      }
+      await iniciar();
+    } catch(err){
+      var t = (err && err.message) || "Erro";
+      if (/Invalid login/i.test(t)) t = "E-mail ou senha incorretos.";
+      else if (/not confirmed/i.test(t)) t = "E-mail ainda não confirmado. Peça a liberação do acesso.";
+      else if (/already registered/i.test(t)) t = "Esse e-mail já tem acesso. Use a aba Entrar.";
+      else if (/Password should be/i.test(t)) t = "A senha precisa ter pelo menos 6 caracteres.";
+      lmsg(t, true);
+    } finally { $("l-btn").disabled = false; }
+  });
+  $("btn-sair").addEventListener("click", async function(){ clearInterval(timer); await sb.auth.signOut(); show("login"); });
+  $("btn-tentar").addEventListener("click", iniciar);
+  $("btn-atualizar").addEventListener("click", carregar);
+
+  async function iniciar(){
+    var s = (await sb.auth.getSession()).data.session;
+    if (!s){ show("login"); return; }
+    var adm = await sb.rpc("lele_is_admin");
+    if (adm.error || !adm.data){ $("sa-email").textContent = s.user.email; show("sem-acesso"); return; }
+    show("painel");
+    carregar();
+    clearInterval(timer); timer = setInterval(carregar, 60000);
+  }
+
+  // ---- Filtros
+  document.querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click", function(){ filtro = c.dataset.f; $("f-dia").value = ""; marcar(); carregar(); });
+  });
+  $("f-dia").addEventListener("change", function(){ if ($("f-dia").value){ filtro = "dia"; marcar(); carregar(); } });
+  $("f-status").addEventListener("change", carregar);
+  function marcar(){ document.querySelectorAll(".chip").forEach(function(c){ c.classList.toggle("on", c.dataset.f === filtro); }); }
+
+  // ---- Lista
+  async function carregar(){
+    var hoje = new Date(), amanha = new Date(); amanha.setDate(amanha.getDate()+1);
+    var q = sb.from("lele_agendamentos").select("*");
+    if (filtro === "hoje") q = q.eq("data", iso(hoje));
+    else if (filtro === "amanha") q = q.eq("data", iso(amanha));
+    else if (filtro === "proximos") q = q.gte("data", iso(hoje));
+    else if (filtro === "passados") q = q.lt("data", iso(hoje));
+    else if (filtro === "dia") q = q.eq("data", $("f-dia").value);
+    if ($("f-status").value) q = q.eq("status", $("f-status").value);
+    var asc = filtro !== "passados";
+    q = q.order("data", {ascending: asc}).order("hora", {ascending: true}).limit(500);
+    var r = await q;
+    if (r.error){ $("p-erro").hidden = false; $("p-erro").textContent = "Erro ao carregar: " + r.error.message; return; }
+    $("p-erro").hidden = true;
+    render(r.data || []);
+  }
+
+  function render(l){
+    $("s-total").textContent = l.length;
+    $("s-pend").textContent = l.filter(function(a){ return a.status === "pendente"; }).length;
+    $("s-valor").textContent = "R$ " + l.filter(function(a){ return a.status !== "cancelado"; }).reduce(function(s,a){ return s + (a.valor||0); }, 0);
+    var box = $("lista");
+    if (!l.length){ box.innerHTML = '<div class="empty">Nenhum agendamento aqui. ✂️</div>'; return; }
+    var html = "", diaAtual = "";
+    l.forEach(function(a){
+      if (a.data !== diaAtual){
+        diaAtual = a.data;
+        var p = a.data.split("-"), d = new Date(+p[0], +p[1]-1, +p[2]);
+        html += '<h3 class="day">' + esc(d.toLocaleDateString("pt-BR", {weekday:"long", day:"2-digit", month:"long"})) + '</h3>';
+      }
+      var tel = String(a.telefone||"").replace(/\D/g,""); if (tel.length <= 11) tel = "55" + tel;
+      var primeiroNome = String(a.nome).split(" ")[0];
+      var dataBr = a.data.split("-").reverse().slice(0,2).join("/");
+      var txt = "Olá, " + primeiroNome + "! Aqui é da Barbearia Lele dos Cortes. Seu horário de " + dataBr + " às " + a.hora.slice(0,5) + " (" + a.servico + ") está confirmado. Até lá! ✂️";
+      html += '<div class="item ' + esc(a.status) + '">' +
+        '<div class="h">' + esc(a.hora.slice(0,5)) + '</div>' +
+        '<div>' +
+          '<div class="top"><span class="nome">' + esc(a.nome) + '</span><span class="badge ' + esc(a.status) + '">' + esc(a.status) + '</span></div>' +
+          '<div class="serv">' + esc(a.servico) + (a.valor != null ? ' · <b>R$ ' + esc(a.valor) + '</b>' : '') + '</div>' +
+          '<div class="muted" style="font-size:.9rem">📱 ' + esc(a.telefone) + '</div>' +
+          (a.obs ? '<div class="obs">“' + esc(a.obs) + '”</div>' : '') +
+          '<div class="acts">' +
+            '<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/' + tel + '?text=' + encodeURIComponent(txt) + '">WhatsApp</a>' +
+            (a.status !== "confirmado" && a.status !== "concluido" ? '<button class="btn ghost sm" data-id="' + a.id + '" data-s="confirmado">Confirmar</button>' : '') +
+            (a.status !== "concluido" && a.status !== "cancelado" ? '<button class="btn ghost sm" data-id="' + a.id + '" data-s="concluido">Concluído</button>' : '') +
+            (a.status !== "cancelado" ? '<button class="btn ghost sm" data-id="' + a.id + '" data-s="cancelado">Cancelar</button>' : '<button class="btn ghost sm" data-id="' + a.id + '" data-s="pendente">Reativar</button>') +
+          '</div>' +
+        '</div></div>';
+    });
+    box.innerHTML = html;
+  }
+
+  $("lista").addEventListener("click", async function(e){
+    var b = e.target.closest("button[data-id]"); if (!b) return;
+    if (b.dataset.s === "cancelado" && !confirm("Cancelar este agendamento? O horário fica livre de novo no site.")) return;
+    b.disabled = true;
+    var r = await sb.from("lele_agendamentos").update({ status: b.dataset.s }).eq("id", b.dataset.id);
+    if (r.error){
+      alert(r.error.code === "23505" ? "Não dá para reativar: esse horário já foi reservado por outra pessoa." : "Erro: " + r.error.message);
+      b.disabled = false; return;
+    }
+    carregar();
+  });
+
+  sb.auth.onAuthStateChange(function(ev){ if (ev === "SIGNED_OUT") show("login"); });
+  iniciar();
+})();
+</script>
+</body>
+</html>

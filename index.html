@@ -18,6 +18,7 @@
     --text:#f4efe8; --muted:#b0a596; --gold:#e8952f; --gold2:#f4ad52;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
   a{color:inherit;text-decoration:none}
@@ -184,7 +185,11 @@
     <form class="card" id="form-agenda" novalidate>
       <div class="field">
         <label for="f-nome">Seu nome</label>
-        <input id="f-nome" name="nome" autocomplete="name" placeholder="Ex.: João Silva" required>
+        <input id="f-nome" name="nome" autocomplete="name" placeholder="Ex.: João Silva" maxlength="80" required>
+      </div>
+      <div class="field">
+        <label for="f-tel">Seu WhatsApp</label>
+        <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(85) 99999-9999" maxlength="20" required>
       </div>
       <div class="field">
         <label for="f-servico">Serviço</label>
@@ -232,12 +237,18 @@
       </div>
       <div class="field">
         <label for="f-obs">Observação (opcional)</label>
-        <textarea id="f-obs" name="obs" placeholder="Ex.: quero o degradê bem baixo"></textarea>
+        <textarea id="f-obs" name="obs" placeholder="Ex.: quero o degradê bem baixo" maxlength="300"></textarea>
       </div>
       <div class="total"><span>Valor estimado</span><b id="f-total">R$ 0</b></div>
-      <button class="btn" type="submit">Enviar agendamento pelo WhatsApp</button>
-      <p class="note">O horário só fica garantido depois da confirmação do Lele no WhatsApp.</p>
+      <button class="btn" type="submit" id="f-enviar">Agendar horário</button>
+      <p class="note">Depois de agendar, envie a mensagem no WhatsApp para o Lele confirmar.</p>
     </form>
+    <div class="card" id="agenda-ok" hidden style="text-align:center;display:grid;gap:14px">
+      <h3 style="color:var(--gold)">Horário reservado! ✂️</h3>
+      <p id="agenda-resumo" style="color:var(--muted)"></p>
+      <a class="btn" id="agenda-wa" href="#" target="_blank" rel="noopener" style="justify-content:center">Enviar confirmação no WhatsApp</a>
+      <button class="btn ghost" type="button" id="agenda-novo" style="justify-content:center;cursor:pointer">Fazer outro agendamento</button>
+    </div>
   </div>
 </section>
 
@@ -282,7 +293,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="ano"></span> Barbearia Lele dos Cortes</span>
-    <span>Rua Honorato Silva, 474 – Santa Maria · (85) 98827-4057</span>
+    <span>Rua Honorato Silva, 474 – Santa Maria · (85) 98827-4057 · <a href="painel.html" style="text-decoration:underline">Área do barbeiro</a></span>
   </div>
 </footer>
 
@@ -313,6 +324,22 @@
     var max = new Date(); max.setDate(max.getDate()+60); data.max = iso(max);
     data.value = iso(hoje);
 
+    var SB_URL = "https://aqhorlgqnzibylrzravy.supabase.co";
+    var SB_KEY = "sb_publishable_yiPvcmPlgjsMcE6fSx1Umg_jWl197B_";
+    var SB_HEAD = {"apikey": SB_KEY, "Content-Type": "application/json"};
+    var ocupados = [];
+
+    function carregarOcupados(){
+      var dia = data.value;
+      ocupados = [];
+      if (!dia){ preencherHoras(); return; }
+      fetch(SB_URL + "/rest/v1/rpc/lele_horarios_ocupados", {method:"POST", headers:SB_HEAD, body:JSON.stringify({dia:dia})})
+        .then(function(r){ return r.ok ? r.json() : []; })
+        .then(function(l){ if (data.value === dia){ ocupados = (l||[]).map(function(x){ return String(x).slice(0,5); }); preencherHoras(); } })
+        .catch(function(){});
+      preencherHoras();
+    }
+
     function preencherHoras(){
       var atual = hora.value;
       hora.innerHTML = '<option value="">Escolha</option>';
@@ -322,31 +349,40 @@
         [0,30].forEach(function(m){
           if (ehHoje && (h*60+m) <= (agora.getHours()*60+agora.getMinutes()+30)) return;
           var t = String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
+          if (ocupados.indexOf(t) !== -1) return;
           var o = document.createElement("option"); o.textContent = t; hora.appendChild(o);
         });
       }
       if (hora.options.length === 1){
-        var o = document.createElement("option"); o.disabled = true; o.textContent = "Sem horários hoje – escolha outro dia"; hora.appendChild(o);
+        var o = document.createElement("option"); o.disabled = true; o.textContent = "Sem horários livres – escolha outro dia"; hora.appendChild(o);
       }
       hora.value = atual;
     }
     function preco(sel){ var o = sel.options[sel.selectedIndex]; return o && o.dataset.p ? +o.dataset.p : 0; }
     function atualizarTotal(){ total.textContent = "R$ " + (preco(serv) + preco(extra)); }
 
-    data.addEventListener("change", preencherHoras);
+    data.addEventListener("change", carregarOcupados);
     serv.addEventListener("change", atualizarTotal);
     extra.addEventListener("change", atualizarTotal);
-    preencherHoras();
+    carregarOcupados();
+
+    var ok = document.getElementById("agenda-ok");
+    var btnEnviar = document.getElementById("f-enviar");
+    document.getElementById("agenda-novo").addEventListener("click", function(){
+      ok.hidden = true; form.hidden = false; form.reset(); data.value = iso(new Date()); atualizarTotal(); carregarOcupados();
+    });
 
     form.addEventListener("submit", function(e){
       e.preventDefault();
       var nome = form.nome.value.trim();
+      var tel = form.telefone.value.replace(/\D/g, "");
       var faltando = [];
-      if (!nome) faltando.push(form.nome);
+      if (nome.length < 2) faltando.push(form.nome);
+      if (tel.length < 10 || tel.length > 13) faltando.push(form.telefone);
       if (!serv.value) faltando.push(serv);
       if (!data.value) faltando.push(data);
       if (!hora.value) faltando.push(hora);
-      if (faltando.length){ alert("Preencha nome, serviço, dia e horário."); faltando[0].focus(); return; }
+      if (faltando.length){ alert("Preencha nome, WhatsApp (com DDD), serviço, dia e horário."); faltando[0].focus(); return; }
 
       var p = data.value.split("-");
       var dt = new Date(+p[0], +p[1]-1, +p[2]);
@@ -354,13 +390,39 @@
       var servicos = serv.value + (extra.value ? " + " + extra.value : "");
       var msg = "Olá, Lele! Quero agendar um horário:\n\n" +
         "👤 Nome: " + nome + "\n" +
+        "📱 WhatsApp: " + form.telefone.value.trim() + "\n" +
         "✂️ Serviço: " + servicos + "\n" +
         "📅 Dia: " + dia + "\n" +
         "🕒 Horário: " + hora.value + "\n" +
         "💰 Valor estimado: R$ " + (preco(serv) + preco(extra)) +
         (form.obs.value.trim() ? "\n📝 Obs.: " + form.obs.value.trim() : "") +
         "\n\nPode confirmar?";
-      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+
+      var registro = {
+        nome: nome, telefone: form.telefone.value.trim(), servico: servicos,
+        valor: preco(serv) + preco(extra), data: data.value, hora: hora.value,
+        obs: form.obs.value.trim() || null
+      };
+      btnEnviar.disabled = true; btnEnviar.textContent = "Reservando...";
+      fetch(SB_URL + "/rest/v1/lele_agendamentos", {
+        method: "POST", headers: Object.assign({"Prefer":"return=minimal"}, SB_HEAD), body: JSON.stringify(registro)
+      }).then(function(r){
+        if (r.ok) return null;
+        return r.json().catch(function(){ return {}; }).then(function(err){ throw err; });
+      }).then(function(){
+        document.getElementById("agenda-resumo").textContent = servicos + " – " + dia + " às " + hora.value + ". Agora envie a mensagem para o Lele confirmar.";
+        document.getElementById("agenda-wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+        form.hidden = true; ok.hidden = false;
+        ok.scrollIntoView({behavior:"smooth", block:"center"});
+      }).catch(function(err){
+        if (err && err.code === "23505"){
+          alert("Esse horário acabou de ser reservado por outra pessoa. Escolha outro, por favor.");
+          hora.value = ""; carregarOcupados();
+        } else {
+          alert("Não foi possível salvar o agendamento agora. Vamos abrir o WhatsApp para você agendar direto com o Lele.");
+          window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        }
+      }).then(function(){ btnEnviar.disabled = false; btnEnviar.textContent = "Agendar horário"; });
     });
   })();
 </script>
